@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # test-package.sh — Codex 판 aml 패키지 구조 검사.
-#   A. 스킬 7개의 이름·설명   B. 패키지 안 링크가 모두 패키지 안을 가리킴
+#   A. 스킬 8개의 이름·설명   B. 패키지 안 링크가 모두 패키지 안을 가리킴
 #   C. 패키지만 따로 복사해도 리소스·측정 스크립트가 동작 (형제 폴더 없이)
-#   D. (codex 가 있으면) 격리한 CODEX_HOME 에서 설치하면 캐시에 스킬 7개
+#   D. (codex 가 있으면) 격리한 CODEX_HOME 에서 설치하면 캐시에 스킬 8개
 #   E. 문서·스킬에 옛 이름 표기(aml-go, $aml:aml-go 등)가 남지 않음
 # 사용법 (저장소 루트에서): bash codex/tests/test-package.sh
 set -euo pipefail
@@ -10,7 +10,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CODEX_DIR="$(cd "$HERE/.." && pwd)"
 PKG="$CODEX_DIR/aml"
-SKILLS="new go review next rule status doctor"
+SKILLS="new go review next rule status doctor test"
 
 fail() { echo "실패: $*" >&2; exit 1; }
 
@@ -47,7 +47,7 @@ PY
       fail "A $s 에 Claude 판 경로·호출이 있습니다"
     fi
   done
-  [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 7 ] || fail "A 스킬이 7개가 아닙니다"
+  [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 8 ] || fail "A 스킬이 8개가 아닙니다"
   for f in templates/agents.template.md templates/skill.template.md references/switching.md \
            references/verification.md references/telemetry.md references/test-first.md \
            scripts/observe.py scripts/testlock.py; do
@@ -60,7 +60,7 @@ PY
 }
 
 check_package "$PKG"
-echo "정상: A·B 통과 (스킬 7개, 링크는 패키지 안)"
+echo "정상: A·B 통과 (스킬 8개, 링크는 패키지 안)"
 
 # C. 패키지만 따로 복사 — 형제 폴더(claude-code/, codex/tests) 없이
 cp -r "$PKG" "$TMP/aml"
@@ -80,7 +80,7 @@ if command -v codex >/dev/null 2>&1; then
   codex plugin add aml@automix-light >/dev/null 2>&1 || fail "D 플러그인 설치 실패"
   codex plugin list 2>/dev/null | grep -q 'aml@automix-light *installed, enabled' || fail "D 설치 목록에 aml 없음"
   CACHE="$(find "$CODEX_HOME/plugins/cache" -mindepth 3 -maxdepth 3 -type d | head -1)"
-  [ "$(find "$CACHE/skills" -name SKILL.md | wc -l)" -eq 7 ] || fail "D 설치본 스킬이 7개가 아닙니다"
+  [ "$(find "$CACHE/skills" -name SKILL.md | wc -l)" -eq 8 ] || fail "D 설치본 스킬이 8개가 아닙니다"
   check_package "$CACHE"
   # 모델을 부르지 않고 Codex 가 보게 될 스킬 목록만 뽑아 본다 — 플러그인 스킬은 aml:go 처럼 보인다
   mkdir -p "$TMP/empty" && (cd "$TMP/empty" && codex debug prompt-input "점검" >"$TMP/prompt.json" 2>/dev/null) \
@@ -89,7 +89,7 @@ if command -v codex >/dev/null 2>&1; then
     grep -q -- "- aml:$s: " "$TMP/prompt.json" || fail "D Codex 스킬 목록에 aml:$s 가 없습니다"
   done
   grep -q -- "- aml:aml-" "$TMP/prompt.json" && fail "D Codex 스킬 목록에 옛 이름 aml:aml-* 이 있습니다"
-  echo "정상: D 통과 (격리 설치본에 스킬 7개, Codex 목록에 aml:go 등 7개)"
+  echo "정상: D 통과 (격리 설치본에 스킬 8개, Codex 목록에 aml:go 등 8개)"
 else
   echo "건너뜀: D (codex 명령 없음)"
 fi

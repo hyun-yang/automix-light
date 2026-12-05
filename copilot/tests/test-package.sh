@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # test-package.sh — Copilot 판 aml 패키지 구조 검사.
-#   A. 스킬 7개의 이름·설명, 다른 판 전용 표기 없음   B. 패키지 안 링크가 모두 패키지 안을 가리킴
+#   A. 스킬 8개의 이름·설명, 다른 판 전용 표기 없음   B. 패키지 안 링크가 모두 패키지 안을 가리킴
 #   C. 패키지만 따로 복사해도 리소스·훅·측정 스크립트가 동작 (형제 폴더 없이)
-#   D. (copilot 이 있으면) 격리한 COPILOT_HOME 에 설치하면 스킬 목록에 7개 — 모델은 부르지 않음
+#   D. (copilot 이 있으면) 격리한 COPILOT_HOME 에 설치하면 스킬 목록에 8개 — 모델은 부르지 않음
 # 사용법 (저장소 루트에서): bash copilot/tests/test-package.sh
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COPILOT_DIR="$(cd "$HERE/.." && pwd)"
 PKG="$COPILOT_DIR/aml"
-SKILLS="new go review next rule status doctor"
+SKILLS="new go review next rule status doctor test"
 
 fail() { echo "실패: $*" >&2; exit 1; }
 
@@ -46,7 +46,7 @@ PY
       fail "A $s 에 다른 판의 호출·경로가 있습니다 — Copilot 판은 /aml:go 꼴"
     fi
   done
-  [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 7 ] || fail "A 스킬이 7개가 아닙니다"
+  [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 8 ] || fail "A 스킬이 8개가 아닙니다"
   # Codex 판에서 옮겨 오다 남기 쉬운 문구 — Copilot 판에는 훅이 있다
   if grep -rnE 'AML 전용 차단 훅이 없|~/\.codex|codex-measure' "$pkg" >&2; then
     fail "A Codex 판 전용 문구가 남아 있습니다"
@@ -85,7 +85,7 @@ if (root / ".claude-plugin").exists() or (root / "aml" / ".claude-plugin").exist
 PY
 
 check_package "$PKG"
-echo "정상: A·B 통과 (스킬 7개, 다른 판 표기 없음, 링크는 패키지 안)"
+echo "정상: A·B 통과 (스킬 8개, 다른 판 표기 없음, 링크는 패키지 안)"
 
 # C. 패키지만 따로 복사 — 형제 폴더(claude-code/, codex/, copilot/tests) 없이
 cp -r "$PKG" "$TMP/aml"
@@ -117,10 +117,10 @@ sys.exit(0 if ok else 1)' || fail "D 설치 목록에 켜진 aml@automix-light �
   (cd "$TMP/empty" && copilot skill list --json 2>/dev/null) | python3 -c '
 import json, sys
 names = sorted(s["name"] for s in json.load(sys.stdin) if s.get("source") == "plugin" and "/aml/skills/" in s.get("path", "").replace(chr(92), "/"))
-want = sorted("new go review next rule status doctor".split())
+want = sorted("new go review next rule status doctor test".split())
 if names != want:
     print("실패: D 스킬 목록이 다릅니다: %s" % names, file=sys.stderr); sys.exit(1)' || exit 1
-  echo "정상: D 통과 (격리 설치본에 스킬 7개 — 대화 화면에서는 /aml:go 꼴로 보임)"
+  echo "정상: D 통과 (격리 설치본에 스킬 8개 — 대화 화면에서는 /aml:go 꼴로 보임)"
 else
   echo "건너뜀: D (copilot 명령 없음)"
 fi
