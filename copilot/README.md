@@ -13,7 +13,7 @@ git clone https://github.com/hyun-yang/automix-light.git
 cd automix-light
 copilot plugin marketplace add "$PWD/copilot"
 copilot plugin install aml@automix-light
-copilot plugin list            # aml@automix-light (v0.6.0) (enabled) 인지 확인합니다
+copilot plugin list            # aml@automix-light (v0.7.0) (enabled) 인지 확인합니다
 ```
 
 **Windows 11**에서는 위 명령을 터미널(PowerShell)에서 실행하세요. `"$PWD/copilot"` 대신 `"$PWD\copilot"`를 사용합니다(PowerShell의 `$PWD`는 `C:\Users\...` 형태의 경로). 안전망 훅은 `python3`가 Microsoft Store 바로가기일 경우 이를 건너뛰고 실제로 실행되는 `python`이나 `py -3`를 찾습니다. 준비물은 [루트 README의 "Windows 11에서 설치하기"](../README.md#windows-11에서-설치하기)를 참고하세요.
@@ -39,7 +39,7 @@ go·doctor·status에서 작업 지표를 측정할 때도 `python3` → `python
 
 Copilot을 새로 열고 `/aml`을 입력했을 때 `/aml:go`처럼 플러그인 이름이 앞에 붙은 스킬 8개가 보이면 설치가 끝난 것입니다. 스킬은 `/aml:go`처럼 입력하거나 "남은 할 일 진행해 줘"처럼 말로 요청해도 됩니다. Copilot에는 `/new`(새 대화)·`/review`(코드 리뷰) 같은 기본 명령이 따로 있으니, aml 스킬은 꼭 `/aml:new`처럼 `aml:`을 붙여 부르세요.
 
-설치 상태를 더 자세히 확인하려면 Copilot 대화에서 `/env`를 입력합니다. **Custom Agents**에 `verifier`, **Hooks**에 `preToolUse: 1 hook (sources: aml)`이 표시되면 검증 에이전트와 안전망 훅이 활성화된 것입니다.
+설치 상태를 더 자세히 확인하려면 Copilot 대화에서 `/env`를 입력합니다. **Custom Agents**에 `verifier`·`test-writer`, **Hooks**에 `preToolUse: 1 hook (sources: aml)`이 표시되면 검증·테스트 작성 에이전트와 안전망 훅이 활성화된 것입니다.
 
 ## 스킬
 

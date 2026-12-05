@@ -67,6 +67,8 @@ PY
   grep -q 'testlock open --file' "$pkg/skills/go/SKILL.md" || fail "C go 에 승인 절차 없음"
   grep -qF '/aml:test` 로 테스트를 먼저' "$pkg/skills/new/SKILL.md" || fail "C new 에 /aml:test 안내 없음"
   grep -q 'mock 이 호출됐는지만' "$pkg/skills/review/SKILL.md" || fail "C review 에 테스트 감시 없음"
+  grep -qF '승인을 묻기 **전에** 대화에 전부' "$pkg/skills/test/SKILL.md" || fail "C test 에 표 전체 보여 주기 없음"
+  grep -qF '승인된 예시 표 **전체**' "$pkg/skills/test/SKILL.md" || fail "C test 에 표 전체 기록 없음"
 }
 
 # 마켓플레이스 파일이 플러그인을 바르게 가리키는지

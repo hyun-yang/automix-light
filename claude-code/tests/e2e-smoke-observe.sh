@@ -134,7 +134,8 @@ done
 grep -q 'scripts/testlock.py"' "$AMLDIR/commands/test.md"               || fail "C4 test.md → testlock.py"
 grep -q 'aml:test-writer' "$AMLDIR/commands/test.md"                     || fail "C4 test.md → test-writer"
 for k in '새로 시작' 'go 진행 중' '마무리 가능' '대상 없음' '확인 필요' '되돌리기 남음' \
-         '테스트 도구(없을 때만) · 꼭 맞아야 하는 예 · 예시 표 승인' 'mutate-end' '자동 테스트 없음' '--accept'; do
+         '테스트 도구(없을 때만) · 꼭 맞아야 하는 예 · 예시 표 승인' 'mutate-end' '자동 테스트 없음' '--accept' \
+         '승인을 묻기 **전에** 대화에 전부' '승인된 예시 표 **전체**'; do
   grep -qF -- "$k" "$AMLDIR/commands/test.md"                            || fail "C4 test.md 에 '$k' 없음"
 done
 if grep -qE 'reset --hard|checkout -- \.' "$AMLDIR/commands/test.md"; then fail "C4 test.md 에 통째 되돌리기 명령"; fi
