@@ -64,6 +64,20 @@ class WindowsGuard(unittest.TestCase):
             (project / '.aml').mkdir()
             (project / '.aml/FIXING').touch()
             run(dict(cwd=str(project), toolName='edit', toolArgs={'path': str(project / 'tests/test_app.py')}), 2)
+            run(dict(cwd=str(project), toolName='view', toolArgs={'path': str(project / 'tests/test_app.py')}), 0)
+            (project / '.aml/FIXING').unlink()
+            # /aml:test 잠금: 목록의 파일만 막고, 읽기·코드·새 파일은 통과한다 (역슬래시 경로 포함).
+            (project / '.aml/LOCKED').write_text(json.dumps({
+                'version': 1, 'feature': 'f', 'round': 'r', 'tasks': ['1.1'], 'tests': {'1.1': ['t']},
+                'command': 'pytest', 'history': [], 'open': {},
+                'files': {'tests/test_calc.py': 'x', 'qa/check price.py': 'x'}}), encoding='utf-8')
+            run(dict(cwd=str(project), toolName='edit', toolArgs={'path': str(project / 'tests' / 'test_calc.py')}), 2)
+            run(dict(cwd=str(project), toolName='edit', toolArgs={'path': 'qa\\check price.py'}), 2)
+            run(dict(cwd=str(project), toolName='view', toolArgs={'path': str(project / 'tests' / 'test_calc.py')}), 0)
+            run(dict(cwd=str(project), toolName='edit', toolArgs={'path': str(project / 'src' / 'calc.py')}), 0)
+            run(dict(cwd=str(project), toolName='create', toolArgs={'path': str(project / 'tests' / 'test_new.py')}), 0)
+            (project / '.aml/LOCKED').unlink()
+            (project / '.aml/FIXING').touch()
             (project / '.aml/config.yaml').write_text('guard: "off"\n')
             run(payload('git reset --hard'), 0)
             (project / '.aml/config.yaml').unlink()

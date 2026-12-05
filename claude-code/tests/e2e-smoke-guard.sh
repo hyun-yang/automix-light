@@ -80,6 +80,54 @@ rm -f "$TMP/.aml/FIXING"
 run "D6 표시를 지우면 다시 통과"        0 Edit "$TMP" "$TMP/tests/test_app.py" ""
 echo "정상: D 통과 (테스트 파일 보호)"
 
+# ── G. 가드 2b — 잠긴 테스트 보호 (.aml/LOCKED, /aml:test) ─────────────────────
+# 잠금 목록의 파일만 막는다: 이름 패턴이 아니라 목록이 기준, 새 파일·열린 파일·읽기는 통과.
+lock_json() {
+  cat > "$1/.aml/LOCKED" <<'JSON'
+{"version": 1, "feature": "계산기", "round": "r", "tasks": ["1.1"], "tests": {"1.1": ["t"]},
+ "command": "pytest", "history": [],
+ "files": {"tests/test_calc.py": "x", "qa/check_price.py": "x", "pytest.ini": "x", "tests/test_open.py": "x"},
+ "open": {"tests/test_open.py": {"reason": "승인", "at": "t"}}}
+JSON
+}
+# 막은 안내에 "멈추고 사용자에게 물으세요"가 있고, 표시를 지우라는 말은 없어야 한다.
+msg_check() {
+  local desc="$1" out
+  out=$(TOOL=Edit CWD="$TMP" FP="$TMP/tests/test_calc.py" python3 -c '
+import json, os
+print(json.dumps({"tool_name": "Edit", "cwd": os.environ["CWD"], "tool_input": {"file_path": os.environ["FP"]}}))' \
+        | bash "$GUARD" 2>&1)
+  echo "$out" | grep -q "멈추고 사용자에게 물으세요" || { echo "실패: $desc — 멈추고 물으라는 안내가 없습니다: $out" >&2; exit 1; }
+  if echo "$out" | grep -qE "rm |LOCKED.*지우|지운 뒤"; then
+    echo "실패: $desc — 표시를 지우라는 말이 있습니다: $out" >&2; exit 1
+  fi
+}
+mkdir -p "$TMP/.aml" && lock_json "$TMP"
+run "G1 잠긴 테스트 고치기 (예1)"           2 Edit  "$TMP" "$TMP/tests/test_calc.py" ""
+msg_check "G1 안내문"
+run "G1b 상대 경로로 넘어와도 막는다"       2 Edit  "$TMP" "tests/test_calc.py"      ""
+run "G2 코드 파일은 통과 (예2)"             0 Edit  "$TMP" "$TMP/src/calc.py"        ""
+run "G3 패턴 밖이지만 목록에 있음 (예3)"    2 Edit  "$TMP" "$TMP/qa/check_price.py"  ""
+run "G3b 테스트 설정 파일 (예3)"            2 Write "$TMP" "$TMP/pytest.ini"         ""
+run "G4 목록에 없는 새 테스트 파일 (예4)"   0 Write "$TMP" "$TMP/tests/test_bug_12.py" ""
+run "G5 승인으로 열린 파일 (예5)"           0 Edit  "$TMP" "$TMP/tests/test_open.py" ""
+run "G6 읽기 도구는 통과 (예6)"             0 Read  "$TMP" "$TMP/tests/test_calc.py" ""
+run "G6b Bash 는 이 가드와 무관"            0 Bash  "$TMP" "" 'cat tests/test_calc.py'
+touch "$TMP/.aml/FIXING"
+run "G6c FIXING 과 함께여도 잠긴 파일은 막음" 2 Edit "$TMP" "$TMP/qa/check_price.py" ""
+rm -f "$TMP/.aml/FIXING"
+printf 'guard: "off"\n' > "$TMP/.aml/config.yaml"
+run "G7 guard off 면 통과"                  0 Edit  "$TMP" "$TMP/tests/test_calc.py" ""
+rm -f "$TMP/.aml/config.yaml"
+printf '{깨진 JSON' > "$TMP/.aml/LOCKED"
+run "G7b 깨진 잠금 파일이면 편집을 막는다 (예7)" 2 Edit "$TMP" "$TMP/src/calc.py" ""
+rm -f "$TMP/.aml/LOCKED"
+run "G7c 표시가 없으면 통과 (예7)"          0 Edit  "$TMP" "$TMP/tests/test_calc.py" ""
+mkdir -p "$PLAIN/.aml" && lock_json "$PLAIN"
+run "G7d aml 프로젝트가 아니면 통과 (예7)"  0 Edit  "$PLAIN" "$PLAIN/tests/test_calc.py" ""
+rm -rf "$PLAIN/.aml"
+echo "정상: G 통과 (잠긴 테스트 보호)"
+
 # ── E. 끄기 + fail-open ──────────────────────────────────────────────────────
 printf 'guard: "off"\n' > "$TMP/.aml/config.yaml"
 run "E1 guard off — 비밀키 통과"   0 Bash "$TMP" "" 'echo KEY=1 >> .env'

@@ -4,6 +4,7 @@
 # 되돌리기 어려운 일 세 가지만 막는다:
 #   1. 비밀키가 저장소에 들어가는 것 (.env)
 #   2. 버그를 고치는 중에 테스트 파일을 고치는 것 (.aml/FIXING 이 있을 때)
+#      그리고 /aml:test 로 잠근 테스트를 고치는 것 (.aml/LOCKED 의 목록에 있는 파일)
 #   3. 되돌릴 수 없는 명령 (강제 푸시 · 하드 리셋 · 통째로 지우기)
 #
 # 원칙:
@@ -77,6 +78,48 @@ fi
 
 # ── 가드 2: 고치는 중에는 테스트 파일을 지킨다 (Edit/Write 계열) ─────────────
 if [[ "$TOOL_NAME" == "Edit" || "$TOOL_NAME" == "Write" || "$TOOL_NAME" == "NotebookEdit" ]]; then
+  # 가드 2b: /aml:test 로 잠근 테스트(.aml/LOCKED 의 목록)를 지킨다. 이름 패턴이 아니라 목록이 기준이고,
+  # 목록에 없는 새 파일과 승인으로 열린 파일은 통과한다. 목록을 못 읽으면 어느 파일인지 몰라 편집을 막는다.
+  if [[ -f "$ROOT/.aml/LOCKED" && -n "$FILE_PATH" ]]; then
+    VERDICT=$(ROOT="$ROOT" FP="$FILE_PATH" "${PY[@]}" -c '
+import json, os, re, sys
+root, fp = os.environ["ROOT"], os.environ["FP"]
+try:
+    with open(os.path.join(root, ".aml", "LOCKED"), encoding="utf-8") as f:
+        d = json.load(f)
+    files, opened = d["files"], d.get("open", {})
+    if not isinstance(files, dict) or not isinstance(opened, dict):
+        raise ValueError
+except Exception:
+    print("broken")
+    sys.exit(0)
+try:
+    p = fp.strip().replace("\\", "/")
+    if os.path.isabs(p) or re.match(r"^[A-Za-z]:/", p):
+        p = os.path.relpath(os.path.realpath(p), os.path.realpath(root)).replace("\\", "/")
+    while p.startswith("./"):
+        p = p[2:]
+    p = re.sub(r"/+", "/", p)
+except Exception:
+    p = ""
+print("locked" if p in files and p not in opened else "ok")
+' 2>/dev/null || echo "")
+    if [[ "$VERDICT" == "locked" ]]; then
+      cat >&2 <<'MSG'
+❌ aml 안전망이 막았습니다 — 이 테스트는 /aml:test 로 잠겨 있습니다(.aml/LOCKED).
+   잠긴 테스트는 사람이 확인한 채점 기준입니다. 테스트를 고쳐서 통과시키면 확인이 사라집니다.
+   → 테스트는 그대로 두고 코드를 고쳐서 통과시키세요.
+   → 테스트가 틀렸다고 생각되면 멈추고 사용자에게 물으세요 ("지금 기대값 → 바꿀 기대값, 이유").
+MSG
+      exit 2
+    elif [[ "$VERDICT" == "broken" ]]; then
+      cat >&2 <<'MSG'
+❌ aml 안전망이 막았습니다 — 잠금 파일(.aml/LOCKED)이 깨져서 어떤 테스트가 잠겼는지 알 수 없습니다.
+   → /aml:test 로 상태를 확인하고, 무엇이 맞지 않는지 사용자에게 보여 준 뒤 어떻게 할지 물으세요.
+MSG
+      exit 2
+    fi
+  fi
   if [[ -f "$ROOT/.aml/FIXING" && -n "$FILE_PATH" ]]; then
     case "$FILE_PATH" in
       */tests/*|*/test/*|*/__tests__/*|tests/*|test/*|__tests__/*|\

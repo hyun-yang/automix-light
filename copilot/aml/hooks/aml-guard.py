@@ -18,6 +18,35 @@ def project_path(value):
     return Path(value)
 
 
+# 파일을 만들거나 고치는 Copilot 도구 (실제 세션 기록과 시험에서 확인한 이름).
+EDIT_TOOLS = ('edit', 'create', 'apply_patch')
+
+
+def locked_files(path):
+    """잠금 목록에서 지금 지키는 파일들 (승인으로 열린 파일 제외). 못 읽으면 None."""
+    try:
+        d = json.loads(path.read_text(encoding='utf-8'))
+        files, opened = d['files'], d.get('open', {})
+        if not isinstance(files, dict) or not isinstance(opened, dict):
+            return None
+        return set(files) - set(opened)
+    except Exception:
+        return None
+
+
+def relative(root, value):
+    """도구가 넘긴 경로를 프로젝트 기준 '/' 경로로 (testlock.py 와 같은 규칙)."""
+    p = value.strip().replace('\\', '/')
+    try:
+        if os.path.isabs(p) or re.match(r'^[A-Za-z]:/', p) or os.path.isabs(str(project_path(p))):
+            p = os.path.relpath(os.path.realpath(str(project_path(p))), os.path.realpath(str(root))).replace('\\', '/')
+    except ValueError:
+        return ''
+    while p.startswith('./'):
+        p = p[2:]
+    return re.sub(r'/+', '/', p)
+
+
 def reason(data):
     root = project_path(data.get('cwd') or os.getcwd())
     if not root.is_dir():
@@ -37,12 +66,22 @@ def reason(data):
     if not isinstance(args, dict):
         args = {}
     if name not in ('bash', 'Bash', 'powershell'):
-        if not (root / '.aml/FIXING').is_file():
+        # 파일을 만들거나 고치는 도구만 본다. 읽기(view)·찾기(glob 등)는 막지 않는다.
+        if name not in EDIT_TOOLS:
             return None
         paths = [args[k] for k in ('path', 'file_path', 'filePath') if isinstance(args.get(k), str)]
         for value in args.values():
             if isinstance(value, str):
                 paths.extend(re.findall(r'^\*\*\* (?:Update|Add|Delete) File: (.+)$', value, re.M))
+        locked = root / '.aml/LOCKED'
+        if locked.is_file() and paths:
+            protected = locked_files(locked)
+            if protected is None:
+                return '잠금 파일(.aml/LOCKED)이 깨져서 어떤 테스트가 잠겼는지 알 수 없습니다.\n→ /aml:test 로 상태를 확인하고, 무엇이 맞지 않는지 사용자에게 보여 준 뒤 어떻게 할지 물으세요.'
+            if any(relative(root, p) in protected for p in paths):
+                return '이 테스트는 /aml:test 로 잠겨 있습니다(.aml/LOCKED). 잠긴 테스트는 사람이 확인한 채점 기준입니다.\n→ 테스트는 그대로 두고 코드를 고쳐서 통과시키세요.\n→ 테스트가 틀렸다고 생각되면 멈추고 사용자에게 물으세요 ("지금 기대값 → 바꿀 기대값, 이유").'
+        if not (root / '.aml/FIXING').is_file():
+            return None
         patterns = ('*/tests/*', '*/test/*', '*/__tests__/*', 'tests/*', 'test/*', '__tests__/*', '*test_*.py', '*_test.py', '*_test.go', '*_test.rb', '*_spec.rb', '*_test.dart', '*.test.js', '*.test.jsx', '*.test.ts', '*.test.tsx', '*.spec.js', '*.spec.jsx', '*.spec.ts', '*.spec.tsx', '*.spec.dart', '*Test.java', '*Tests.cs')
         if any(fnmatch.fnmatchcase(p.strip().replace('\\', '/'), pattern) for p in paths for pattern in patterns):
             return '지금은 버그를 고치는 중입니다(.aml/FIXING).\n→ 테스트는 그대로 두고 코드를 고쳐서 통과시키세요. 테스트 자체가 잘못된 경우에만 .aml/FIXING 표시를 지운 뒤 다시 시도하세요.'
