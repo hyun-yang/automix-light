@@ -167,7 +167,7 @@ def lock_commit(root):
 
 
 def lock_in_head(root):
-    return has_head(root) and git(root, "cat-file", "-e", "HEAD:" + LOCK)[0] == 0
+    return has_head(root) and git(root, "cat-file", "-e", "HEAD:./" + LOCK)[0] == 0
 
 
 def inspect_lock(root):
@@ -198,8 +198,10 @@ def require_lock(root):
 
 
 def dirty_files(root):
-    """커밋하지 않은 변경이 있는 파일 (새 파일 포함, .aml/ 제외)."""
-    out = zlist(root, "status", "--porcelain", "-z", "-uall")
+    """커밋하지 않은 변경이 있는 파일 (새 파일 포함, .aml/ 제외). 경로는 프로젝트 기준."""
+    # porcelain 출력은 저장소 맨 위 기준이라, 프로젝트가 하위 폴더면 앞부분(prefix)을 떼어 낸다.
+    prefix = git(root, "rev-parse", "--show-prefix")[1].strip()
+    out = zlist(root, "status", "--porcelain", "-z", "-uall", "--", ".")
     files, skip = [], False
     for entry in out:
         if skip:
@@ -208,6 +210,10 @@ def dirty_files(root):
         code, path = entry[:2], entry[3:]
         if code[0] in "RC":
             skip = True   # 이름 바꿈은 다음 칸이 옛 이름
+        if prefix:
+            if not path.startswith(prefix):
+                continue
+            path = path[len(prefix):]
         if not path.startswith(".aml/"):
             files.append(path)
     return files
@@ -237,9 +243,9 @@ def file_changes(root, lock):
         places = []
         if cur != want:
             places.append("작업 파일")
-        if blob_id(root, ":" + p) != want:
+        if blob_id(root, ":./" + p) != want:
             places.append("스테이징")
-        if blob_id(root, "HEAD:" + p) != want:
+        if blob_id(root, "HEAD:./" + p) != want:
             places.append("커밋")
         if places:
             changes.append(("삭제" if cur is None else "수정", p, places))
@@ -250,8 +256,8 @@ def new_test_files(root, lock):
     found = set()
     lc = lock_commit(root)
     if lc:
-        found.update(zlist(root, "diff", "--name-only", "-z", "--diff-filter=A", lc, "HEAD"))
-    found.update(zlist(root, "diff", "--cached", "--name-only", "-z", "--diff-filter=A"))
+        found.update(zlist(root, "diff", "--relative", "--name-only", "-z", "--diff-filter=A", lc, "HEAD"))
+    found.update(zlist(root, "diff", "--cached", "--relative", "--name-only", "-z", "--diff-filter=A"))
     found.update(zlist(root, "ls-files", "--others", "--exclude-standard", "-z"))
     return sorted(p for p in found if is_test_path(p) and p not in lock["files"])
 
@@ -267,7 +273,7 @@ def commit(root, paths, *messages):
 
 
 def last_round(root):
-    code, out, _ = git(root, "log", "-1", "--format=%s%n%b", "--grep=^test: 잠금 해제")
+    code, out, _ = git(root, "log", "-1", "--format=%s%n%b", "--grep=^test: 잠금 해제", "--", ".")
     return [l for l in out.strip().splitlines() if l.strip()][:3] if code == 0 else []
 
 
@@ -375,7 +381,7 @@ def cmd_lock(root, a):
     if mixed:
         raise Refuse("시작 전부터 커밋하지 않은 사용자 편집이 있던 파일입니다 — 섞일 수 있어 잠그지 않습니다: "
                      + ", ".join(mixed))
-    staged = sorted(set(zlist(root, "diff", "--cached", "--name-only", "-z")) - set(files + also))
+    staged = sorted(set(zlist(root, "diff", "--cached", "--relative", "--name-only", "-z")) - set(files + also))
     if staged:
         raise Refuse("다른 파일이 이미 스테이징돼 있습니다 — 함께 커밋될 수 있어 잠그지 않습니다: "
                      + ", ".join(staged))
@@ -499,10 +505,11 @@ def cmd_mutate_end(root, a):
     if not rec_path.exists():
         raise Refuse("망가뜨려 보는 중이 아닙니다.")
     rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    target = norm(root, rec.get("file", ""))   # 기록이 프로젝트 밖을 가리키면 거부
     data = (Path(root) / MUT_COPY).read_bytes()
     if sha_bytes(data) != rec["sha"]:
         raise Refuse("보관한 원본이 손상됐습니다 — 기록을 남겨 두고 사용자에게 알리세요: %s" % MUT_COPY)
-    dst = Path(root) / rec["file"]
+    dst = Path(root) / target
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
     if sha_file(dst) != rec["sha"]:
@@ -518,7 +525,7 @@ def audit(root, lock):
     lc = lock_commit(root)
     original = None
     if lc:
-        code, text, _ = git(root, "show", "%s:%s" % (lc, LOCK))  # 처음 잠금 때의 지문
+        code, text, _ = git(root, "show", "%s:./%s" % (lc, LOCK))  # 처음 잠금 때의 지문
         try:
             original = load_lock_text(text) if code == 0 else None
         except ValueError:
@@ -552,7 +559,7 @@ def audit(root, lock):
         code, out, _ = git(root, "log", "--format=%h %s", "%s..HEAD" % lc, "--", *sorted(lock["files"]))
         for line in out.strip().splitlines():
             short = line.split(" ", 1)[0]
-            touched = zlist(root, "show", "--name-only", "-z", "--format=", short)
+            touched = zlist(root, "show", "--relative", "--name-only", "-z", "--format=", short)
             if not (line.split(" ", 1)[1:] and line.split(" ", 1)[1].startswith("test: 기대값 변경")
                     and LOCK in touched):
                 doubt.append("잠금 밖 커밋이 잠긴 파일을 바꿨습니다: %s" % line)

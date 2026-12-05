@@ -372,6 +372,71 @@ class TestLockFlow(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class TestSubfolderProject(unittest.TestCase):
+    """aml 프로젝트가 더 큰 git 저장소의 하위 폴더일 때 (/aml:new 는 이미 저장소 안이면 새로 만들지 않는다)."""
+
+    def setUp(self):
+        self.outer = Project()                      # 바깥 저장소
+        sub = self.outer.dir / "apps" / "cart"
+        sub.mkdir(parents=True)
+        for name in ("spec.md", "task.md", "progress.md"):
+            shutil.move(str(self.outer.dir / name), str(sub / name))
+        shutil.move(str(self.outer.dir / "src"), str(sub / "src"))
+        self.outer.git("add", "-A")
+        self.outer.git("commit", "-q", "-m", "move into subfolder")
+        self.p = Project.__new__(Project)           # 같은 git·환경, 루트만 하위 폴더
+        self.p.dir, self.p.home, self.p.env = sub, self.outer.home, self.outer.env
+
+    def tearDown(self):
+        self.outer.close()
+
+    def test_full_round_in_subfolder(self):
+        self.p.write("notes.txt", "사용자 메모\n")
+        code, out = self.p.lock()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.p.head_files(), {"apps/cart/tests/test_calc.py", "apps/cart/tests/test_sub.py",
+                                               "apps/cart/pytest.ini", "apps/cart/src/calc.py",
+                                               "apps/cart/.aml/LOCKED"})
+        self.assertTrue(self.p.tl("status")[1].startswith("상태: go 진행 중"))
+        self.assertEqual(self.p.tl("check")[0], 0)
+        self.p.write("tests/test_bug.py", "def test_b():\n    assert True\n")
+        self.assertIn("새 테스트 파일: tests/test_bug.py", self.p.tl("check")[1])
+        self.p.write("tests/test_calc.py", "def test_add():\n    assert True\n")
+        code, out = self.p.tl("check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("수정: tests/test_calc.py", out)
+        self.p.git("checkout", "--", "tests/test_calc.py")
+        self.assertEqual(self.p.tl("report")[0], 0)
+        self.p.check_task("1.1")
+        self.p.check_task("1.2")
+        code, out = self.p.tl("unlock")
+        self.assertEqual(code, 0, out)
+        self.assertTrue(self.p.tl("status")[1].startswith("상태: 새로 시작"))
+
+    def test_dirty_file_at_start_is_refused_in_subfolder(self):
+        self.p.write("src/calc.py", "# 사용자가 쓰다 만 코드\n")
+        code, out = self.p.lock()
+        self.assertEqual(code, 1, out)
+        self.assertIn("src/calc.py", out)
+
+
+class TestMutatePath(unittest.TestCase):
+    def test_mutate_end_refuses_record_outside_project(self):
+        p = Project()
+        try:
+            p.write("src/calc.py", "x = 1\n")
+            self.assertEqual(p.tl("mutate-start", "--file", "src/calc.py")[0], 0)
+            rec = json.loads(p.read(".aml/mutate/record.json"))
+            outside = "outside-%s.py" % p.dir.name      # 다른 실행의 흔적과 겹치지 않는 이름
+            rec["file"] = "../" + outside
+            p.write(".aml/mutate/record.json", json.dumps(rec))
+            code, out = p.tl("mutate-end")
+            self.assertEqual(code, 1, out)
+            self.assertFalse((p.dir.parent / outside).exists())
+        finally:
+            p.close()
+
+
 class TestCopies(unittest.TestCase):
     def test_three_copies_are_identical(self):
         copies = [REPO / d / "aml" / "scripts" / "testlock.py" for d in ("claude-code", "codex", "copilot")]
