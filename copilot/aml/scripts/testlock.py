@@ -548,7 +548,7 @@ def audit(root, lock):
             doubt.append("%s — 이력이 이어지지 않습니다 (%s)" % (f, reason))
         else:
             expected[f] = h.get("after")
-            if reason and reason in ptext:
+            if reason and ("승인: " + reason) in ptext:   # go 가 남기는 "- 승인: <이유> (사용자)" 줄
                 ok.append("%s — %s" % (f, reason))
             else:
                 doubt.append("%s — progress.md 에 승인 기록이 없습니다 (%s)" % (f, reason))

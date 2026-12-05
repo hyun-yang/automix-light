@@ -246,6 +246,17 @@ class TestLockFlow(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("승인 기록 있음: 1", out)
 
+    def test_reason_must_appear_as_approval_line(self):
+        self.p.lock()
+        self.p.tl("open", "--file", "tests/test_calc.py", "--reason", "수정")
+        self.p.write("tests/test_calc.py", "def test_add():\n    assert add(1, 1) == 2\n")
+        self.p.tl("close", "--file", "tests/test_calc.py")
+        self.p.write("progress.md", "# 진행 기록\n\n- 한 일: 화면 수정\n")   # '수정' 이 우연히 들어 있을 뿐
+        code, out = self.p.tl("report")
+        self.assertEqual(code, 1, out)
+        self.p.write("progress.md", "# 진행 기록\n\n- 승인: 수정 (사용자)\n")
+        self.assertEqual(self.p.tl("report")[0], 0)
+
     def test_report_flags_commit_outside_lock(self):
         self.p.lock()
         self.p.write("tests/test_calc.py", "def test_add():\n    assert True\n")
