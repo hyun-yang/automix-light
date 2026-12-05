@@ -63,7 +63,7 @@ PowerShell의 `$PWD`는 지금 폴더(`C:\Users\...\automix-light`)를 뜻합니
 - **`codex`에서 같은 오류가 날 때** — npm으로 설치한 Codex의 `codex.ps1`이 PowerShell 실행 정책에 막힐 수 있습니다. 아래의 [Codex 실행 정책 오류 해결](#codex-실행-정책-오류-해결)을 따라 설정 후 설치를 다시 시도하세요. 정책을 변경하지 않으려면 `codex` 대신 `codex.cmd`를 사용해도 됩니다.
 - **Git for Windows는 제거하지 마세요** — Claude Code의 안전망은 Git에 포함된 `bash`를 사용합니다. Copilot 판의 Windows 안전망은 PowerShell과 Python으로 실행되어 Bash PATH 설정이 필요 없습니다. Git은 저장소 작업에 계속 필요합니다.
 - **Windows의 "가짜 python3"** — Windows에는 처음부터 `python3`라는 이름의 Microsoft Store 바로가기(앱 실행 별칭)가 들어 있습니다. 진짜 파이썬이 아니어서, 실행하면 "Python was not found" 라는 문구만 나옵니다. aml의 설치 스크립트와 안전망은 `python3` → `python` → `py -3` 순서로 **실제로 실행되는** 파이썬을 찾아 쓰므로 그대로 두어도 됩니다. 다만 터미널에서 `python3` 명령을 직접 입력해야 할 때는 `python`으로 바꿔 입력하세요. 바로가기를 끄려면 설정 → 앱 → 고급 앱 설정 → **앱 실행 별칭**에서 "앱 설치 관리자 python.exe / python3.exe"를 끕니다.
-- **작업 지표 측정 명령** — 세 도구의 go·doctor·status도 `python3` → `python` → `py -3`를 실제로 실행해 보고 되는 명령을 사용합니다. PowerShell에서 직접 확인하려면 `python -c "import sys; print(sys.version_info[0])"`를 입력해 `3`이 나오는지 보세요. 안 되면 `py -3 -c "import sys; print(sys.version_info[0])"`를 사용하세요. 둘 다 실패하면 Python 3을 설치하고 터미널을 다시 여세요.
+- **작업 지표 측정 명령** — 세 도구의 go·doctor·status·test도 `python3` → `python` → `py -3`를 실제로 실행해 보고 되는 명령을 사용합니다. PowerShell에서 직접 확인하려면 `python -c "import sys; print(sys.version_info[0])"`를 입력해 `3`이 나오는지 보세요. 안 되면 `py -3 -c "import sys; print(sys.version_info[0])"`를 사용하세요. 둘 다 실패하면 Python 3을 설치하고 터미널을 다시 여세요.
 
 ### Codex 실행 정책 오류 해결
 
@@ -126,6 +126,7 @@ cd automix-light
 | 반복된 실수를 예방하는 개발 규칙 작성 | `/aml:rule` | `$aml:rule` | `/aml:rule` |
 | 진행 상황, 완성 기준 통과율, 누적 시간과 비용 확인 | `/aml:status` | `$aml:status` | `/aml:status` |
 | 작업을 시작할 준비가 되었는지 점검 (파일은 수정하지 않음) | `/aml:doctor` | `$aml:doctor` | `/aml:doctor` |
+| 구현 전에 구현을 보지 않는 도우미가 테스트를 먼저 써서 잠그고, 구현 뒤에 테스트가 진짜인지 확인한 다음 잠금을 품 (고르는 명령, 보통 추천) — `/aml:go` 앞뒤에 한 번씩 | `/aml:test` | `$aml:test` | `/aml:test` |
 
 계획·기록 파일(`intent.md`·`spec.md`·`task.md`·`progress.md`·`REVIEW.md`)은 세 도구에서 형식이 같으므로, 진행 중인 프로젝트를 다른 도구로 옮겨 계속 작업할 수 있습니다. 프로젝트 안내 파일(`CLAUDE.md` ↔ `AGENTS.md`)과 규칙 카드 위치(`.claude/skills/` ↔ `.agents/skills/`)는 도구에 따라 다릅니다. Codex와 Copilot CLI는 둘 다 `AGENTS.md`와 `.agents/skills/`를 사용합니다. 전환 절차는 각 폴더의 README를 참고하세요. 한 번에 한 도구만 사용하세요.
 
@@ -142,6 +143,7 @@ cd automix-light
 | 설계·작업 계획 (Design) | `$aml:new` | `task.md`, 필요할 때 화면 시안, 프로젝트 안내 파일 | 작업 순서와 바뀌는 파일·위험·증명, 프로젝트 안내와 규칙 |
 | 구현 (Implementation) | `$aml:go` | 코드, 작업별 커밋, `progress.md` | 할 일을 순서대로 만들고 무엇을 왜 바꿨는지 기록 |
 | 시험·검증 (Testing / Verification) | `$aml:go` | `spec.md`에서 확인을 마친 완성 기준, `progress.md`의 확인 결과 | 실제로 실행해 정한 대로 되는지 확인. 확인하지 못한 항목도 기록 |
+| 시험 먼저 쓰기 (Test-first, 고르는 단계) | `$aml:test` | 잠근 테스트, `spec.md`의 꼭 맞아야 하는 예, `progress.md`의 예시 표와 망가뜨려 보기 결과 | 구현 전에 사람이 고른 예로 채점 기준을 고정하고, 구현 뒤 테스트가 진짜인지 확인 |
 | 검토 (Review) | `$aml:go`, `$aml:review` | `REVIEW.md`를 기준으로 검토한 결과를 `progress.md`에 기록 | 버그·안전·약속 지킴 점검 |
 | 유지보수·다음 작업 (Maintenance / Next iteration) | `$aml:next`, `$aml:rule` | 다음 할 일 또는 새 `intent.md` 항목, 프로젝트 안내의 규칙 또는 규칙 카드 | 써 본 의견을 다음 작업으로 바꾸고 반복 실수를 규칙으로 예방 |
 | 시작 전 준비 점검 (단계 공통) | `$aml:doctor` | 대화에 표시하는 준비 점검 결과 | 계획·안내 파일과 실행 도구 등 작업 준비 확인. 파일은 수정하지 않음 |
@@ -197,6 +199,7 @@ flowchart TD
 |---|---|---|---|
 | 위험한 작업 차단 | AML 훅이 `.env` 커밋, 버그 수정 중 테스트 파일 변경, 강제 푸시·하드 리셋을 막음 | 이 버전에는 AML 전용 차단 훅이 없습니다. Codex의 권한·샌드박스·승인 설정은 환경에 따라 적용되며, Claude Code 판의 AML 훅과 동일한 차단을 보장하지 않습니다 | Claude Code 판과 같은 세 가지 작업을 AML 훅이 막고 이유를 보여 줌. 훅 실행 시간이 제한 시간(10초)을 넘으면 Copilot은 작업을 차단하지 않음 |
 | 최종 검증 | 별도 검증 에이전트(`verifier`)가 직접 실행해 확인 | 기본은 자체 검증. 별도 에이전트에게 실제로 검증을 맡겼을 때만 "독립 확인"으로 기록 | 검증 에이전트(`verifier`)를 부르고, 실제로 불렀을 때만 "독립 확인"으로 기록 |
+| 테스트 먼저 쓰기 (`test`, 고르는 기능) | 구현을 보지 않는 `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 | 허락이 있을 때만 별도 에이전트에게 맡기고, 아니면 같은 세션에서 구현 전에 씀. 잠근 테스트 편집을 자동으로 막지 않고, 커밋 전 확인과 마무리 확인이 내용 지문으로 드러냄 | `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 |
 | 작업 지표 | 모델, 소요 시간, 토큰, 예상 비용. [Langfuse](https://langfuse.com) 전송은 선택 사항이며 **기본적으로 비활성화** | 모델, 소요 시간, 토큰. 측정값을 확인할 수 없으면 `측정: 기록 없음`으로 표시. 단가를 확인하지 않은 모델은 "비용 미산정"으로 표시. Langfuse 전송 없음 | 모델, 소요 시간, 토큰, Copilot이 기록한 AI 크레딧. 측정값을 확인할 수 없으면 `측정: 기록 없음`. 달러 비용은 "비용 미산정". Langfuse 전송 없음 |
 
 ## 저장소 구조

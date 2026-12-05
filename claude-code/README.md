@@ -1,6 +1,6 @@
 # automix-light — Claude Code 판
 
-Claude Code용 aml 플러그인입니다. 명령어 7개(`/aml:new` · `/aml:go` · `/aml:review` · `/aml:next` · `/aml:rule` · `/aml:status` · `/aml:doctor`)로 기획부터 구현, 검증, 기록, 사용 후 개선까지 진행할 수 있습니다. 각 명령어는 [`aml/README.md`](aml/README.md)에서 자세히 설명합니다.
+Claude Code용 aml 플러그인입니다. 명령어 8개(`/aml:new` · `/aml:go` · `/aml:review` · `/aml:next` · `/aml:rule` · `/aml:status` · `/aml:doctor` · `/aml:test`)로 기획부터 구현, 검증, 기록, 사용 후 개선까지 진행할 수 있습니다. 각 명령어는 [`aml/README.md`](aml/README.md)에서 자세히 설명합니다.
 
 ## 설치
 
@@ -27,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File claude-code\install.ps1
 
 Windows의 작업 지표 측정과 doctor 점검은 실제로 실행되는 Python 3을 사용합니다. `python3`가 Microsoft Store 바로가기라면 `python`, 이어서 `py -3`를 확인합니다. [확인 방법](../README.md#windows-11에서-설치하기)을 참고하세요.
 
-`/help`에 `/aml:` 명령어 7개가 표시되면 설치가 완료된 것입니다. 예전 설치 명령(`./install.sh`)은 `bash claude-code/install.sh`로 바뀌었습니다.
+`/help`에 `/aml:` 명령어 8개가 표시되면 설치가 완료된 것입니다. 예전 설치 명령(`./install.sh`)은 `bash claude-code/install.sh`로 바뀌었습니다.
 
 ## 테스트
 

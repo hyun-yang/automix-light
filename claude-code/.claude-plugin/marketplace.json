@@ -9,7 +9,7 @@
       "name": "aml",
       "source": "./aml",
       "description": "초보자용 한 바퀴: /aml:new (왜 → 인터뷰 → spec.md/task.md) → /aml:go (구현 + 검증 + 독립 확인 → progress.md) → /aml:review (버그·안전·약속 지킴) → /aml:next (써 본 결과 → 다음 바퀴). /aml:rule (반복 실수를 규칙으로) · /aml:status (진행과 지표) · /aml:doctor (점검) 포함. md 우선 — 관측 스크립트(observe.py)가 할 일별 측정값을 progress.md 에 남기고(원하면 Langfuse 로도), 안전망 훅이 되돌리기 어려운 일 세 가지를 막는다. 모든 대화와 산출물은 한국어입니다.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "category": "workflow"
     }
   ]
