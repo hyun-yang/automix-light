@@ -147,6 +147,11 @@ grep -q '확인하는 법' "$AMLDIR/templates/claude.template.md"             ||
 
 # C5. 구현 루프 — 고치는 중 표시 · 독립 확인 · 리뷰 · 다음 바퀴로 이어진다
 grep -q '.aml/FIXING' "$AMLDIR/commands/go.md"                           || fail "C5 go.md FIXING"
+grep -q '잠긴 테스트가 있을 때' "$AMLDIR/commands/go.md"                  || fail "C5 go.md 잠긴 테스트 절"
+grep -q 'testlock check --task' "$AMLDIR/commands/go.md"                 || fail "C5 go.md 할 일별 check"
+grep -q 'testlock open --file' "$AMLDIR/commands/go.md"                  || fail "C5 go.md 승인 절차"
+grep -q '/aml:test 로 테스트를 먼저' "$AMLDIR/commands/new.md"            || fail "C5 new.md → /aml:test 안내"
+grep -q 'mock 이 호출됐는지만' "$AMLDIR/commands/review.md"               || fail "C5 review.md 테스트 감시"
 grep -q 'aml:verifier' "$AMLDIR/commands/go.md"                          || fail "C5 go.md verifier"
 grep -q '/aml:review' "$AMLDIR/commands/go.md"                           || fail "C5 go.md → review"
 grep -q '/aml:next' "$AMLDIR/commands/go.md"                             || fail "C5 go.md → next"

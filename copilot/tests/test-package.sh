@@ -62,6 +62,11 @@ PY
     grep -q "$k" "$pkg/agents/test-writer.agent.md" || fail "C test-writer 에 '$k' 없음"
   done
   python3 -B "$pkg/scripts/testlock.py" --help >/dev/null 2>&1 || fail "C testlock.py 실행"
+  grep -q '잠긴 테스트가 있을 때' "$pkg/skills/go/SKILL.md" || fail "C go 에 잠긴 테스트 절 없음"
+  grep -q 'testlock check --task' "$pkg/skills/go/SKILL.md" || fail "C go 에 할 일별 check 없음"
+  grep -q 'testlock open --file' "$pkg/skills/go/SKILL.md" || fail "C go 에 승인 절차 없음"
+  grep -qF '/aml:test` 로 테스트를 먼저' "$pkg/skills/new/SKILL.md" || fail "C new 에 /aml:test 안내 없음"
+  grep -q 'mock 이 호출됐는지만' "$pkg/skills/review/SKILL.md" || fail "C review 에 테스트 감시 없음"
 }
 
 # 마켓플레이스 파일이 플러그인을 바르게 가리키는지
