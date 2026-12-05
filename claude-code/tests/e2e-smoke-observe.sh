@@ -126,9 +126,18 @@ grep -q 'CLAUDE.md' "$AMLDIR/commands/doctor.md"                         || fail
 for t in intent spec task progress claude review skill; do
   [ -f "$AMLDIR/templates/$t.template.md" ]                              || fail "C4 템플릿 없음: $t"
 done
-for c in new go review next rule status doctor; do
+for c in new go review next rule status doctor test; do
   [ -f "$AMLDIR/commands/$c.md" ]                                        || fail "C4 명령 없음: $c"
 done
+[ "$(find "$AMLDIR/commands" -name '*.md' | wc -l)" -eq 8 ]              || fail "C4 명령이 8개가 아닙니다"
+# /aml:test — 스크립트 · 도우미와 이어지고, 갈래와 질문 세 군데가 있다
+grep -q 'scripts/testlock.py"' "$AMLDIR/commands/test.md"               || fail "C4 test.md → testlock.py"
+grep -q 'aml:test-writer' "$AMLDIR/commands/test.md"                     || fail "C4 test.md → test-writer"
+for k in '새로 시작' 'go 진행 중' '마무리 가능' '대상 없음' '확인 필요' '되돌리기 남음' \
+         '테스트 도구(없을 때만) · 꼭 맞아야 하는 예 · 예시 표 승인' 'mutate-end' '자동 테스트 없음' '--accept'; do
+  grep -qF -- "$k" "$AMLDIR/commands/test.md"                            || fail "C4 test.md 에 '$k' 없음"
+done
+if grep -qE 'reset --hard|checkout -- \.' "$AMLDIR/commands/test.md"; then fail "C4 test.md 에 통째 되돌리기 명령"; fi
 grep -q 'intent.template.md' "$AMLDIR/commands/new.md"                   || fail "C4 new.md → intent 템플릿"
 grep -q 'REVIEW.md' "$AMLDIR/commands/new.md"                            || fail "C4 new.md → REVIEW.md"
 grep -q '.claude/skills' "$AMLDIR/commands/new.md"                       || fail "C4 new.md → 규칙 카드"
@@ -173,6 +182,7 @@ echo "$OUT" | grep -q '^측정: '                                          || fa
 [ -x "$TMP/stage/aml/hooks/aml-guard.sh" ]                               || fail "C2 복사본 안전망"
 [ -f "$TMP/stage/aml/agents/verifier.md" ]                               || fail "C2 복사본 verifier"
 [ -f "$TMP/stage/aml/agents/test-writer.md" ]                            || fail "C2 복사본 test-writer"
+[ -f "$TMP/stage/aml/commands/test.md" ]                                 || fail "C2 복사본 test 명령"
 python3 "$TMP/stage/aml/scripts/testlock.py" --help >/dev/null 2>&1      || fail "C2 복사본 testlock.py 실행"
 [ -f "$TMP/stage/aml/references/next-steps.md" ]                         || fail "C2 복사본 참고 문서"
 
