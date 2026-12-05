@@ -152,6 +152,12 @@ grep -q '안전망' "$AMLDIR/commands/doctor.md"                            || f
 # C6. 도우미 · 안전망 · 참고 문서
 [ -f "$AMLDIR/agents/verifier.md" ]                                      || fail "C6 verifier 없음"
 grep -q '^tools: Read, Bash, Grep, Glob$' "$AMLDIR/agents/verifier.md"   || fail "C6 verifier 는 읽기 전용이어야 함"
+[ -f "$AMLDIR/agents/test-writer.md" ]                                   || fail "C6 test-writer 없음"
+grep -q '^name: test-writer$' "$AMLDIR/agents/test-writer.md"            || fail "C6 test-writer name"
+for k in '읽지 말 것' '손으로 계산한' 'mock 은 바깥 세계' '약한 확인' 'skip' '성질 확인' '회귀 방지' '할 일 번호' '예시 표' '자기 점검'; do
+  grep -q "$k" "$AMLDIR/agents/test-writer.md"                            || fail "C6 test-writer 에 '$k' 없음"
+done
+[ -f "$AMLDIR/scripts/testlock.py" ]                                     || fail "C6 testlock.py 없음"
 [ -x "$AMLDIR/hooks/aml-guard.sh" ]                                      || fail "C6 안전망 실행 권한"
 for r in artifact-chain autonomy-and-guardrails next-steps; do
   [ -f "$AMLDIR/references/$r.md" ]                                      || fail "C6 참고 문서 없음: $r"
@@ -166,6 +172,8 @@ echo "$OUT" | grep -q '^측정: '                                          || fa
 [ -f "$TMP/stage/aml/templates/claude.template.md" ]                     || fail "C2 복사본 템플릿"
 [ -x "$TMP/stage/aml/hooks/aml-guard.sh" ]                               || fail "C2 복사본 안전망"
 [ -f "$TMP/stage/aml/agents/verifier.md" ]                               || fail "C2 복사본 verifier"
+[ -f "$TMP/stage/aml/agents/test-writer.md" ]                            || fail "C2 복사본 test-writer"
+python3 "$TMP/stage/aml/scripts/testlock.py" --help >/dev/null 2>&1      || fail "C2 복사본 testlock.py 실행"
 [ -f "$TMP/stage/aml/references/next-steps.md" ]                         || fail "C2 복사본 참고 문서"
 
 echo "정상: 파트 C 통과"

@@ -51,12 +51,17 @@ PY
   if grep -rnE 'AML 전용 차단 훅이 없|~/\.codex|codex-measure' "$pkg" >&2; then
     fail "A Codex 판 전용 문구가 남아 있습니다"
   fi
-  for f in hooks.json hooks/aml-guard.sh hooks/aml-guard.ps1 hooks/aml-guard.py agents/verifier.agent.md scripts/observe.py \
+  for f in hooks.json hooks/aml-guard.sh hooks/aml-guard.ps1 hooks/aml-guard.py agents/verifier.agent.md agents/test-writer.agent.md scripts/observe.py scripts/testlock.py \
            templates/agents.template.md templates/skill.template.md \
            references/switching.md references/verification.md references/telemetry.md references/artifact-chain.md; do
     [ -f "$pkg/$f" ] || fail "C 리소스 없음: $f"
   done
   grep -q '^name: verifier$' "$pkg/agents/verifier.agent.md" || fail "C verifier 에이전트의 name 이 다릅니다"
+  grep -q '^name: test-writer$' "$pkg/agents/test-writer.agent.md" || fail "C test-writer 에이전트의 name 이 다릅니다"
+  for k in '읽지 말 것' '손으로 계산한' 'mock 은 바깥 세계' '약한 확인' 'skip' '성질 확인' '회귀 방지' '할 일 번호' '예시 표' '자기 점검'; do
+    grep -q "$k" "$pkg/agents/test-writer.agent.md" || fail "C test-writer 에 '$k' 없음"
+  done
+  python3 -B "$pkg/scripts/testlock.py" --help >/dev/null 2>&1 || fail "C testlock.py 실행"
 }
 
 # 마켓플레이스 파일이 플러그인을 바르게 가리키는지

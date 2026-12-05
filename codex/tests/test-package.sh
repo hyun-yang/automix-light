@@ -49,9 +49,14 @@ PY
   done
   [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 7 ] || fail "A 스킬이 7개가 아닙니다"
   for f in templates/agents.template.md templates/skill.template.md references/switching.md \
-           references/verification.md references/telemetry.md scripts/observe.py; do
+           references/verification.md references/telemetry.md references/test-first.md \
+           scripts/observe.py scripts/testlock.py; do
     [ -f "$pkg/$f" ] || fail "C 리소스 없음: $f"
   done
+  for k in '누가 쓰나' '같은 세션, 구현 전' '읽지 말 것' '손으로 계산한' 'mock 은 바깥 세계' '약한 확인' 'skip' '성질 확인' '회귀 방지' '할 일 번호' '예시 표' '자기 점검'; do
+    grep -q "$k" "$pkg/references/test-first.md" || fail "C test-first.md 에 '$k' 없음"
+  done
+  python3 -B "$pkg/scripts/testlock.py" --help >/dev/null 2>&1 || fail "C testlock.py 실행"
 }
 
 check_package "$PKG"
