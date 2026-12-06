@@ -11,7 +11,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 
 ## 1. 지금까지를 한 줄로
 
-완성 기준 몇 개 중 몇 개가 확인됐는지, 마지막으로 무엇을 했는지 쉬운 말로 한두 줄 요약한다.
+전체 완성 기준 중 몇 개를 확인했는지와 마지막으로 한 일을 한두 줄로 쉽게 요약한다.
 
 ## 2. 써 본 이야기를 듣는다
 
@@ -31,7 +31,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 | 새 기능이거나 방향이 바뀌는 큰 것 | `intent.md` 맨 위에 오늘 날짜로 새 의도를 쓴다(사용자 말 그대로, 템플릿의 칸을 채워서) → `/aml:new` 안내 |
 | 지금은 안 할 것 | intent.md 의 "이번에 하지 않을 것"이나 progress.md 에 이유와 함께 한 줄로 남긴다 |
 
-무엇이 어디로 갔는지 마지막에 한 번에 보여 준다.
+마지막에 각 의견을 어디에 반영했는지 한꺼번에 보여 준다.
 
 ## 4. 고친 문제는 확인 목록에 영구히 남긴다
 
