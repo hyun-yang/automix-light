@@ -5,7 +5,7 @@ description: task.md 를 순서대로 구현·검증하고 progress.md 에 기�
 
 # $aml:go — 구현
 
-**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows의 Microsoft Store 바로가기는 이름이 있어도 실행에 실패할 수 있다.
+**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows에서는 Microsoft Store 바로 가기가 있어도 실행에 실패할 수 있다.
 
 
 `<패키지>` 는 이 SKILL.md 가 있는 폴더의 두 단계 위(`../../`)다.
@@ -16,7 +16,7 @@ description: task.md 를 순서대로 구현·검증하고 progress.md 에 기�
 
 시작 전에 `.aml/FIXING` 이 남아 있는지 본다. 있으면 지난번에 버그를 고치다 중간에 멈춘 흔적이니, 사용자에게 한 줄로 알리고 지운 뒤 진행한다.
 
-지금 함께 일하는 사람은 초보자다. 보고와 기록은 모두 **한국어**로, 프로그래밍을 모르는 사람이 알아듣는 말로 쓴다.
+지금 함께 일하는 사람은 초보자다. 보고와 기록은 모두 프로그래밍을 모르는 사람도 이해할 수 있는 쉬운 **한국어**로 쓴다.
 
 ## 잠긴 테스트가 있을 때 ($aml:test 를 쓴 경우)
 
@@ -55,7 +55,7 @@ task.md 의 체크되지 않은 할 일을 순서대로:
 
    출력된 "측정: …" 줄을 그대로 붙여 넣는다 — 이 줄은 스크립트가 만든 형식 그대로 두고 손대지 않는다. 사용량을 확실히 읽지 못하면 스크립트가 `측정: 기록 없음 (…)` 을 내놓는데, 그것도 그대로 붙이고 계속한다. 호출 자체가 실패하면(실행 가능한 Python 3 없음 등) `측정: 기록 없음` 이라고 적고 계속한다. **측정 때문에 작업을 멈추지 않는다.** 자세한 기준은 [측정 안내](../../references/telemetry.md).
 
-5. **커밋** — git 저장소면 할 일 하나가 끝날 때마다 커밋한다(예: `feat: 1.2 카드 추가 창`). 되돌리고 싶을 때 이 단위로 되돌릴 수 있다. git 저장소가 아니면 조용히 건너뛴다.
+5. **커밋** — git 저장소면 할 일 하나가 끝날 때마다 커밋한다(예: `feat: 1.2 카드 추가 창`). 나중에 작업 하나씩 되돌릴 수 있다. git 저장소가 아니면 조용히 건너뛴다.
 
 같은 문제가 3번 시도해도 풀리지 않으면 멈춘다: 막힌 지점을 progress.md 에 남기고, 상황을 쉬운 말로 설명한 뒤 사용자에게 묻는다.
 

@@ -8,7 +8,7 @@
 
 ## 부르는 법
 
-**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows의 Microsoft Store 바로가기는 이름이 있어도 실행에 실패할 수 있다.
+**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows에서는 Microsoft Store 바로 가기가 있어도 실행에 실패할 수 있다.
 
 
 ```bash
@@ -64,7 +64,7 @@
 
 ## 요약 (/aml:status)
 
-`summary` 는 `progress.md` 의 측정 줄을 모두 읽어 작업 수 · 걸린 시간 합 · 토큰(대략) · 알려진 달러 비용 합 · AI 크레딧 합을 보여 줍니다. 측정 줄의 토큰은 `12.3k` 처럼 반올림된 표기라 합계도 **대략**입니다. 비용을 모르는 작업 수와 측정 없는 작업 수는 따로 셉니다. Claude 판·Codex 판 줄이 섞여 있어도 됩니다.
+`summary` 는 `progress.md` 의 측정 줄을 모두 읽어 작업 수 · 걸린 시간 합 · 토큰(대략) · 알려진 달러 비용 합 · AI 크레딧 합을 보여 줍니다. 측정 줄에는 토큰 수를 `12.3k`처럼 반올림해 적으므로 합계도 **대략적인 값**입니다. 비용을 모르는 작업 수와 측정 없는 작업 수는 따로 셉니다. Claude 판·Codex 판 줄이 섞여 있어도 됩니다.
 
 ## 알려진 한계
 

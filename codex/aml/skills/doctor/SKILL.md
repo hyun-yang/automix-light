@@ -5,10 +5,10 @@ description: 시작 전 점검 — 계획 파일과 완성 기준, 프로젝트 
 
 # $aml:doctor — 시작 전 점검
 
-**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows의 Microsoft Store 바로가기는 이름이 있어도 실행에 실패할 수 있다.
+**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows에서는 Microsoft Store 바로 가기가 있어도 실행에 실패할 수 있다.
 
 
-프로젝트 루트에서 아래를 순서대로 확인하고 한국어로 쉽게 보고한다. **아무것도 고치지 않는다** — 파일을 만들거나 바꾸거나 지우지 않는다. 고칠 것이 보이면 방법만 알려 준다.
+프로젝트 루트에서 다음 항목을 순서대로 확인하고 쉬운 한국어로 보고한다. **아무것도 고치지 않는다** — 파일을 만들거나 바꾸거나 지우지 않는다. 고칠 것이 보이면 방법만 알려 준다.
 
 ## 막는 항목 — 실패하면 ❌ 와 해결 방법을 알린다
 

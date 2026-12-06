@@ -5,7 +5,7 @@ description: spec.md / task.md / progress.md 를 바탕으로 진행 상황과 �
 
 # /aml:status — 진행 상황 확인
 
-**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows의 Microsoft Store 바로가기는 이름이 있어도 실행에 실패할 수 있다.
+**Python 실행 명령 선택:** `python3 -c "import sys; print(sys.version_info[0])"` → `python -c "import sys; print(sys.version_info[0])"` → `py -3 -c "import sys; print(sys.version_info[0])"` 순서로 실제 실행한다. 출력이 `3`이고 종료 코드가 0인 첫 명령을 고른다. 아래의 `<파이썬>`은 고른 명령(`python3`, `python`, `py -3`)으로 바꾸어 실행한다. Windows에서는 Microsoft Store 바로 가기가 있어도 실행에 실패할 수 있다.
 
 
 프로젝트 루트의 spec.md, task.md, progress.md 를 읽는다(intent.md 와 REVIEW.md 가 있으면 그것도). 셋 다 없으면 /aml:new 부터 하라고 알린다. 아무것도 고치지 않는다.
@@ -19,7 +19,7 @@ description: spec.md / task.md / progress.md 를 바탕으로 진행 상황과 �
 
 ## 지표
 
-숫자 하나하나가 무슨 뜻인지 한 줄씩 붙여 준다. 초보자에게 숫자만 던지지 않는다.
+각 숫자가 무엇을 뜻하는지 한 줄씩 설명한다. 초보자에게 숫자만 보여 주지 않는다.
 
 먼저 측정 줄을 합산한다(`<패키지>` 는 이 SKILL.md 의 두 단계 위. 실행 가능한 Python 3이 없으면 이 줄만 건너뛴다):
 
@@ -31,7 +31,7 @@ description: spec.md / task.md / progress.md 를 바탕으로 진행 상황과 �
 
 - **완성 기준 통과** — spec.md 의 `- [x]` / 전체. "이 목록이 다 체크되면 다 만든 것입니다."
 - **확인 방식** — progress.md 의 가장 최근 `확인 방식:` 줄(자체 확인 / 독립 확인).
-- **되풀이 지적** — progress.md 의 최근 리뷰 줄 3개(`- 리뷰: 중요 N · 사소 M`)를 나란히 보여 준다. 중요 숫자가 줄고 있으면 그렇게 말해 준다.
+- **되풀이 지적** — progress.md 의 최근 리뷰 줄 3개(`- 리뷰: 중요 N · 사소 M`)를 나란히 보여 준다. 중요한 지적의 수가 줄고 있으면 그 사실을 알려 준다.
 - **막힌 횟수** — progress.md 에서 막힘 기록의 개수. 같은 것에 두 번 이상 막혔으면 /aml:rule 을 권한다.
 - **며칠째** — intent.md 의 가장 오래된 날짜부터 오늘까지. "처음 생각한 지 N일째입니다."
 - **규칙 카드** — `.agents/skills/*/SKILL.md` 개수. 0개면 아직 규칙을 만들지 않았다는 뜻이지 잘못된 건 아니다.
