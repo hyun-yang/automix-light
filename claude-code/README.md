@@ -17,15 +17,15 @@ bash claude-code/install.sh   # ~/.claude-marketplaces/automix-light에 복사�
 /plugin install aml@automix-light
 ```
 
-**Windows 11**에서는 터미널(PowerShell)에서 `bash claude-code/install.sh` 대신 다음 명령을 실행하세요. Claude Code에는 `~/.claude-marketplaces/...` 대신 설치 명령 끝에 출력되는 `C:/Users/<사용자 이름>/.claude-marketplaces/automix-light` 경로를 그대로 붙여 넣으세요.
+**Windows 11**에서는 터미널(PowerShell)에서 `bash claude-code/install.sh` 대신 다음 명령을 실행하세요. Claude Code에는 `~/.claude-marketplaces/...` 대신 설치 명령을 실행한 뒤 마지막에 표시되는 `C:/Users/<사용자 이름>/.claude-marketplaces/automix-light` 경로를 그대로 붙여 넣으세요.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File claude-code\install.ps1
 ```
 
-`-ExecutionPolicy Bypass`는 이번 실행에 한해 스크립트 실행을 허용한다는 뜻으로, 컴퓨터의 보안 설정은 바뀌지 않습니다. 준비물(Git for Windows, Python)은 [루트 README의 "Windows 11에서 설치하기"](../README.md#windows-11에서-설치하기)를 참고하세요.
+`-ExecutionPolicy Bypass`는 이번 한 번만 스크립트 실행을 허용한다는 뜻이며, 컴퓨터의 보안 설정은 바뀌지 않습니다. 준비물(Git for Windows, Python)을 설치하는 방법은 [루트 README의 "Windows 11에서 설치하기"](../README.md#windows-11에서-설치하기)를 참고하세요.
 
-Windows의 작업 지표 측정과 doctor 점검은 실제로 실행되는 Python 3을 사용합니다. `python3`가 Microsoft Store 바로가기라면 `python`, 이어서 `py -3`를 확인합니다. [확인 방법](../README.md#windows-11에서-설치하기)을 참고하세요.
+Windows의 작업 지표 측정과 doctor 점검은 실제로 실행되는 Python 3을 사용합니다. `python3`가 Microsoft Store 바로 가기라면 `python`, 이어서 `py -3`를 확인합니다. [확인 방법](../README.md#windows-11에서-설치하기)을 참고하세요.
 
 `/help`에 `/aml:` 명령어 8개가 표시되면 설치가 완료된 것입니다. 예전 설치 명령(`./install.sh`)은 `bash claude-code/install.sh`로 바뀌었습니다.
 
@@ -36,7 +36,7 @@ bash claude-code/tests/e2e-smoke-guard.sh     # 위험한 작업 차단: 6가지
 bash claude-code/tests/e2e-smoke-observe.sh   # 작업 지표 기록 및 설치 결과 확인
 ```
 
-이 테스트는 저장소를 수정하는 사람을 위한 것으로, bash에서 실행합니다. Windows에서는 Git for Windows에 포함된 **Git Bash**를 사용하세요. 플러그인 설치만 한다면 테스트는 필요하지 않습니다. 자세한 주의사항은 [루트 README의 "테스트"](../README.md#테스트)를 참고하세요.
+저장소를 수정할 때는 bash에서 이 테스트를 실행하세요. Windows에서는 Git for Windows에 포함된 **Git Bash**를 사용하세요. 플러그인을 설치만 할 때는 이 테스트를 건너뛰어도 됩니다. 자세한 주의 사항은 [루트 README의 "테스트"](../README.md#테스트)를 참고하세요.
 
 ## Codex에서 진행하던 프로젝트를 Claude Code로 옮길 때
 

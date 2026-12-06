@@ -4,7 +4,7 @@
 
 설치를 마쳤다면 **[초보자용 그림 안내서](manual/automix-light-manual.html)**로 시작하세요. `new`로 계획하고 `go`로 만드는 흐름과 KK·UK·KU·UU를 같은 예시로 설명합니다. `manual/automix-light-manual.html` 파일을 브라우저에서 열면 됩니다. GitHub에서는 파일을 내려받은 뒤 열어 주세요. 본문과 그림, 용어 설명은 인터넷 연결 없이도 작동합니다.
 
-Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native-sdlc-playbook)을 바탕으로, **혼자 앱을 만드는 사람도 따라갈 수 있도록 개발 절차를 간소화했습니다.** 핵심은 각 단계의 결과를 문서로 남기고, 다음 단계에서 그 문서를 기준으로 작업하는 것입니다.
+Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native-sdlc-playbook)을 바탕으로, **혼자 앱을 만드는 사람도 따라갈 수 있도록 개발 절차를 간소화했습니다.** 각 단계의 결과를 문서로 남겨 다음 단계의 작업 기준으로 삼습니다.
 
 아이디어를 구체화하고, 구현 계획을 세우고, 앱을 만든 뒤 검증합니다. 완성된 앱을 직접 사용하면서 발견한 문제와 필요한 기능은 다음 작업에 반영합니다.
 
@@ -13,7 +13,7 @@ Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native
 | 기획 (`intent.md`) | 앱을 만드는 목적과 해결하려는 문제 |
 | 요구사항 정의 (`spec.md`) | 필요한 기능과 완성 기준 |
 | 작업 계획 (`task.md`) | 작업 순서, 변경할 파일, 예상 위험, 검증 방법 |
-| 구현 및 검증 (코드 + `progress.md`) | 구현 결과, 검증 결과, 소요 시간과 비용 |
+| 구현 및 검증 (코드 + `progress.md`) | 구현·검증 결과, 소요 시간과 비용 |
 | 코드 리뷰 | 버그, 보안 문제, 요구사항 충족 여부 |
 | 사용 후 개선 | 작은 수정은 `task.md`에 추가하고, 새 기능이나 방향 변경은 `intent.md`에 정리 |
 
@@ -21,7 +21,7 @@ Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native
 
 ## 어느 도구에서 쓰나요?
 
-세 도구에서 같은 작업 흐름을 사용할 수 있습니다. 사용하는 운영체제에 맞는 설치 안내(아래의 Windows 11 또는 우분투·macOS)를 따르세요. 도구별 자세한 내용은 각 README를 참고하세요.
+세 도구의 작업 순서는 같습니다. 아래에서 운영체제에 맞는 설치 안내를 따르세요(Windows 11 또는 우분투·macOS). 도구별 자세한 내용은 각 README를 참고하세요.
 
 | 쓰는 도구 | 설치와 안내 |
 |---|---|
@@ -31,12 +31,12 @@ Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native
 
 ## Windows 11에서 설치하기
 
-모든 명령은 Windows에 기본으로 제공되는 **터미널(PowerShell)** 에 입력합니다.
+모든 명령은 Windows에 기본으로 제공되는 **터미널(PowerShell)**에 입력합니다.
 
 **1. 준비물을 설치합니다.**
 
 - [Git for Windows](https://git-scm.com/download/win) — 저장소를 내려받는 `git clone` 명령과 위험한 작업을 차단하는 안전망에 필요합니다. 설치할 때는 기본 설정을 그대로 사용하면 됩니다. 설치 후 Git Bash를 따로 열 필요는 없습니다.
-- [Python 3](https://www.python.org/downloads/windows/) — 설치 화면에서 **"Add python.exe to PATH"** 를 체크하세요. 파이썬이 없어도 설치는 되지만, 작업 지표 기록과 안전망이 동작하지 않습니다.
+- [Python 3](https://www.python.org/downloads/windows/) — 설치 화면에서 **"Add python.exe to PATH"**를 선택하세요. 파이썬이 없어도 설치는 되지만, 작업 지표 기록과 안전망이 동작하지 않습니다.
 
 터미널에 익숙하다면 Git과 Python을 명령으로 설치해도 됩니다: `winget install Git.Git` · `winget install Python.Python.3.12`
 
@@ -51,7 +51,7 @@ cd automix-light
 
 | 쓰는 도구 | 터미널(PowerShell)에서 실행할 명령 |
 |---|---|
-| Claude Code | `powershell -ExecutionPolicy Bypass -File claude-code\install.ps1` → 마지막에 출력되는 `/plugin marketplace add C:/Users/<사용자 이름>/.claude-marketplaces/automix-light` 를 **그대로 복사해** Claude Code에 붙여 넣고, 이어서 `/plugin install aml@automix-light` |
+| Claude Code | `powershell -ExecutionPolicy Bypass -File claude-code\install.ps1` → 마지막에 출력되는 `/plugin marketplace add C:/Users/<사용자 이름>/.claude-marketplaces/automix-light`를 **그대로 복사해** Claude Code에 붙여 넣고, 이어서 `/plugin install aml@automix-light` |
 | Codex | `codex plugin marketplace add "$PWD\codex"` → `codex plugin add aml@automix-light` |
 | GitHub Copilot CLI | `copilot plugin marketplace add "$PWD\copilot"` → `copilot plugin install aml@automix-light` |
 
@@ -59,10 +59,10 @@ PowerShell의 `$PWD`는 지금 폴더(`C:\Users\...\automix-light`)를 뜻합니
 
 **알아 둘 점**
 
-- **Claude Code 설치 명령이 긴 이유** — Windows는 처음 상태에서 내려받은 스크립트(`.ps1`) 실행을 막아 둡니다. `-ExecutionPolicy Bypass`는 **이번 한 번의 실행에만** 허용한다는 뜻이고, 컴퓨터의 보안 설정은 바뀌지 않습니다. `.\claude-code\install.ps1`처럼 바로 실행하면 "스크립트를 실행할 수 없으므로…" 오류가 나니 위 명령을 그대로 쓰세요.
+- **Claude Code 설치 명령이 긴 이유** — Windows는 기본 설정에서 내려받은 스크립트(`.ps1`) 실행을 막아 둡니다. `-ExecutionPolicy Bypass`는 **이번 한 번만** 스크립트 실행을 허용한다는 뜻이며, 컴퓨터의 보안 설정은 바뀌지 않습니다. `.\claude-code\install.ps1`처럼 바로 실행하면 "스크립트를 실행할 수 없으므로…" 오류가 나니 위 명령을 그대로 쓰세요.
 - **`codex`에서 같은 오류가 날 때** — npm으로 설치한 Codex의 `codex.ps1`이 PowerShell 실행 정책에 막힐 수 있습니다. 아래의 [Codex 실행 정책 오류 해결](#codex-실행-정책-오류-해결)을 따라 설정 후 설치를 다시 시도하세요. 정책을 변경하지 않으려면 `codex` 대신 `codex.cmd`를 사용해도 됩니다.
 - **Git for Windows는 제거하지 마세요** — Claude Code의 안전망은 Git에 포함된 `bash`를 사용합니다. Copilot 판의 Windows 안전망은 PowerShell과 Python으로 실행되어 Bash PATH 설정이 필요 없습니다. Git은 저장소 작업에 계속 필요합니다.
-- **Windows의 "가짜 python3"** — Windows에는 처음부터 `python3`라는 이름의 Microsoft Store 바로가기(앱 실행 별칭)가 들어 있습니다. 진짜 파이썬이 아니어서, 실행하면 "Python was not found" 라는 문구만 나옵니다. aml의 설치 스크립트와 안전망은 `python3` → `python` → `py -3` 순서로 **실제로 실행되는** 파이썬을 찾아 쓰므로 그대로 두어도 됩니다. 다만 터미널에서 `python3` 명령을 직접 입력해야 할 때는 `python`으로 바꿔 입력하세요. 바로가기를 끄려면 설정 → 앱 → 고급 앱 설정 → **앱 실행 별칭**에서 "앱 설치 관리자 python.exe / python3.exe"를 끕니다.
+- **Windows의 "가짜 python3"** — Windows에는 처음부터 `python3`라는 이름의 Microsoft Store 바로 가기(앱 실행 별칭)가 들어 있습니다. 진짜 파이썬이 아니어서, 실행하면 "Python was not found"라는 문구만 나옵니다. aml의 설치 스크립트와 안전망은 `python3` → `python` → `py -3` 순서로 시도해 **처음으로 작동하는** 파이썬을 사용하므로 그대로 두어도 됩니다. 다만 터미널에서 `python3` 명령을 직접 입력해야 할 때는 `python`으로 바꿔 입력하세요. 바로 가기를 끄려면 설정 → 앱 → 고급 앱 설정 → **앱 실행 별칭**에서 "앱 설치 관리자 python.exe / python3.exe"를 끕니다.
 - **작업 지표 측정 명령** — 세 도구의 go·doctor·status·test도 `python3` → `python` → `py -3`를 실제로 실행해 보고 되는 명령을 사용합니다. PowerShell에서 직접 확인하려면 `python -c "import sys; print(sys.version_info[0])"`를 입력해 `3`이 나오는지 보세요. 안 되면 `py -3 -c "import sys; print(sys.version_info[0])"`를 사용하세요. 둘 다 실패하면 Python 3을 설치하고 터미널을 다시 여세요.
 
 ### Codex 실행 정책 오류 해결
@@ -74,7 +74,7 @@ codex.ps1 cannot be loaded because running scripts is disabled on this system.
 PSSecurityException / UnauthorizedAccess
 ```
 
-PowerShell에서 아래 명령을 실행합니다. 확인 질문이 표시되면 내용을 확인하고 `Y`를 입력하세요.
+PowerShell에서 아래 명령을 실행합니다. 질문이 나오면 내용을 읽고 `Y`를 입력하세요.
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -82,7 +82,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 `CurrentUser`는 **현재 사용자에게 계속 적용되는 설정**이며, 보통 관리자 권한은 필요하지 않습니다. `RemoteSigned`는 로컬 스크립트를 허용하고 인터넷에서 내려받은 스크립트에는 신뢰할 수 있는 서명을 요구합니다. 회사·학교의 조직 정책이 우선하면 이 설정만으로 해결되지 않을 수 있습니다. 자세한 내용은 [Microsoft 실행 정책 안내](https://learn.microsoft.com/powershell/module/microsoft.powershell.security/set-executionpolicy?view=powershell-5.1)를 참고하세요.
 
-설정 후 `automix-light` 폴더에서 설치 명령을 다시 실행하고, 목록에서 `aml@automix-light`가 `installed`, `enabled`인지 확인합니다.
+설정을 마치면 `automix-light` 폴더에서 설치 명령을 다시 실행합니다. 목록에서 `aml@automix-light`의 상태가 `installed`, `enabled`인지 확인하세요.
 
 ```powershell
 codex plugin marketplace add "$PWD\codex"
@@ -109,7 +109,7 @@ cd automix-light
 
 | 쓰는 도구 | 터미널에서 실행할 명령 |
 |---|---|
-| Claude Code | `bash claude-code/install.sh` → 마지막에 출력되는 `/plugin marketplace add ~/.claude-marketplaces/automix-light` 와 `/plugin install aml@automix-light` 를 Claude Code에 입력 |
+| Claude Code | `bash claude-code/install.sh` → 마지막에 출력되는 `/plugin marketplace add ~/.claude-marketplaces/automix-light`와 `/plugin install aml@automix-light`를 Claude Code에 입력 |
 | Codex | `codex plugin marketplace add "$PWD/codex"` → `codex plugin add aml@automix-light` |
 | GitHub Copilot CLI | `copilot plugin marketplace add "$PWD/copilot"` → `copilot plugin install aml@automix-light` |
 
@@ -126,7 +126,7 @@ cd automix-light
 | 반복된 실수를 예방하는 개발 규칙 작성 | `/aml:rule` | `$aml:rule` | `/aml:rule` |
 | 진행 상황, 완성 기준 통과율, 누적 시간과 비용 확인 | `/aml:status` | `$aml:status` | `/aml:status` |
 | 작업을 시작할 준비가 되었는지 점검 (파일은 수정하지 않음) | `/aml:doctor` | `$aml:doctor` | `/aml:doctor` |
-| 구현 전에 구현을 보지 않는 도우미가 테스트를 먼저 써서 잠그고, 구현 뒤에 테스트가 진짜인지 확인한 다음 잠금을 품 (고르는 명령, 보통 추천) — `/aml:go` 앞뒤에 한 번씩 | `/aml:test` | `$aml:test` | `/aml:test` |
+| 구현 코드를 보지 않은 도우미가 테스트를 먼저 작성해 잠금. 구현 후에는 테스트가 오류를 잡아내는지 확인하고 잠금을 해제 (선택 사항이지만 보통 권장) — `/aml:go` 앞뒤에 한 번씩 | `/aml:test` | `$aml:test` | `/aml:test` |
 
 계획·기록 파일(`intent.md`·`spec.md`·`task.md`·`progress.md`·`REVIEW.md`)은 세 도구에서 형식이 같으므로, 진행 중인 프로젝트를 다른 도구로 옮겨 계속 작업할 수 있습니다. 프로젝트 안내 파일(`CLAUDE.md` ↔ `AGENTS.md`)과 규칙 카드 위치(`.claude/skills/` ↔ `.agents/skills/`)는 도구에 따라 다릅니다. Codex와 Copilot CLI는 둘 다 `AGENTS.md`와 `.agents/skills/`를 사용합니다. 전환 절차는 각 폴더의 README를 참고하세요. 한 번에 한 도구만 사용하세요.
 
@@ -151,18 +151,18 @@ cd automix-light
 
 프로젝트 안내 파일은 Claude Code의 `CLAUDE.md`, Codex·Copilot CLI의 `AGENTS.md`입니다. 기획할 때 안내 파일이 없으면 만들고, 기존 파일은 덮어쓰지 않습니다. 화면 시안은 필요한 경우에 만듭니다.
 
-Claude Code는 별도 검증 에이전트(`verifier`)로 확인합니다. Codex는 기본 자체 확인이며, 별도 에이전트에게 실제로 맡겼을 때만 독립 확인으로 기록합니다. Copilot CLI도 `verifier`를 실제로 불렀을 때만 독립 확인으로 기록합니다. 자세한 내용은 아래 [도구별 차이](#도구별-차이)를 참고하세요.
+Claude Code는 별도 검증 에이전트(`verifier`)에게 검증을 맡깁니다. Codex에서는 기본적으로 자체 확인을 하며, 별도 에이전트에게 실제로 맡겼을 때만 독립 확인으로 기록합니다. Copilot CLI도 `verifier`를 실제로 불렀을 때만 독립 확인으로 기록합니다. 자세한 내용은 아래 [도구별 차이](#도구별-차이)를 참고하세요.
 
 ## 좋은 계획은, 빠진 질문을 찾는 데서 시작합니다
 
 “무엇을 만들고 싶나요?”라는 질문 하나로 모든 요구가 나오지는 않습니다. **AML은 분명한 요구는 정리하고, 말로 표현하기 어려운 기준은 구체화하며, 아직 모르는 답과 생각조차 못 한 일은 함께 찾아갑니다.**
 
-아래는 작은 할 일 앱을 계획하는 설명용 예시입니다.
+작은 할 일 앱을 예로 들어 살펴보겠습니다.
 
 | 생각의 구역 | 사용자의 생각 | AML이 돕는 방법 | 계획에 남는 것 |
 |---|---|---|---|
 | **✓ KK — 원하는 것을 분명히 말할 수 있어요**<br>Known Knowns | “할 일을 적고 완료 표시하고 싶어요.” | 이미 분명한 요구를 다시 묻지 않고 기록 | **필요한 기능** |
-| **◉ UK — 말로 설명하기 어렵지만, 보면 알 수 있어요**<br>Unknown Knowns | “당연히 쓰기 편해야죠… 이 화면이 좋네요.” | 당연해서 생략한 기준을 확인하고, 말로 어렵다면 서로 다른 화면 시안 3~4개를 비교 | **고른 화면과 기준** |
+| **◉ UK — 말로 설명하기 어렵지만, 보면 알 수 있어요**<br>Unknown Knowns | “당연히 쓰기 편해야죠… 이 화면이 좋네요.” | 당연해서 생략한 기준을 확인하고, 말로 설명하기 어렵다면 서로 다른 화면 시안 3~4개를 비교 | **고른 화면과 기준** |
 | **? KU — 무엇을 모르는지는 알지만, 답은 아직 몰라요**<br>Known Unknowns | “저장 방법은 모르겠어요.” | “이 기기에서만 볼까요, 다른 기기에서도 볼까요?”처럼 쉬운 선택지로 하나씩 질문 | **선택과 이유** |
 | **✦ UU — 무엇을 놓쳤는지조차 아직 몰라요**<br>Unknown Unknowns | “앱을 닫은 다음까지는 생각 못 했어요.” | 이런 앱에서 보통 정하는 일을 보여 주고 빠진 질문을 발견 | **새롭게 정할 질문** |
 
@@ -197,9 +197,9 @@ flowchart TD
 
 | | Claude Code 판 | Codex 판 | Copilot CLI 판 |
 |---|---|---|---|
-| 위험한 작업 차단 | AML 훅이 `.env` 커밋, 버그 수정 중 테스트 파일 변경, 강제 푸시·하드 리셋을 막음 | 이 버전에는 AML 전용 차단 훅이 없습니다. Codex의 권한·샌드박스·승인 설정은 환경에 따라 적용되며, Claude Code 판의 AML 훅과 동일한 차단을 보장하지 않습니다 | Claude Code 판과 같은 세 가지 작업을 AML 훅이 막고 이유를 보여 줌. 훅 실행 시간이 제한 시간(10초)을 넘으면 Copilot은 작업을 차단하지 않음 |
-| 최종 검증 | 별도 검증 에이전트(`verifier`)가 직접 실행해 확인 | 기본은 자체 검증. 별도 에이전트에게 실제로 검증을 맡겼을 때만 "독립 확인"으로 기록 | 검증 에이전트(`verifier`)를 부르고, 실제로 불렀을 때만 "독립 확인"으로 기록 |
-| 테스트 먼저 쓰기 (`test`, 고르는 기능) | 구현을 보지 않는 `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 | 허락이 있을 때만 별도 에이전트에게 맡기고, 아니면 같은 세션에서 구현 전에 씀. 잠근 테스트 편집을 자동으로 막지 않고, 커밋 전 확인과 마무리 확인이 내용 지문으로 드러냄 | `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 |
+| 위험한 작업 차단 | AML 훅이 `.env` 커밋, 버그 수정 중 테스트 파일 변경, 강제 푸시·하드 리셋을 막음 | 이 버전에는 AML 전용 차단 훅이 없습니다. Codex의 권한·샌드박스·승인 설정은 환경에 따라 적용되며, Claude Code 판의 AML 훅과 같은 작업을 차단한다고 보장할 수는 없습니다 | Claude Code 판과 같은 세 가지 작업을 AML 훅이 막고 이유를 보여 줌. 훅이 제한 시간(10초) 안에 끝나지 않으면 Copilot은 작업을 차단하지 않음 |
+| 최종 검증 | 별도 검증 에이전트(`verifier`)가 직접 실행해 확인 | 기본은 자체 검증. 별도 에이전트에게 실제로 검증을 맡겼을 때만 "독립 확인"으로 기록 | 검증 에이전트(`verifier`)에게 실제로 검증을 맡겼을 때만 "독립 확인"으로 기록 |
+| 테스트 먼저 쓰기 (`test`, 고르는 기능) | 구현을 보지 않는 `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 | 허락이 있을 때만 별도 에이전트에게 맡기고, 아니면 같은 세션에서 구현 전에 씀. 잠근 테스트 편집을 자동으로 막지 않고, 커밋 전과 마무리 단계에서 파일 내용의 지문을 비교해 변경 여부를 확인 | `test-writer` 에이전트가 쓰고, 잠근 테스트 편집을 AML 훅이 막음 |
 | 작업 지표 | 모델, 소요 시간, 토큰, 예상 비용. [Langfuse](https://langfuse.com) 전송은 선택 사항이며 **기본적으로 비활성화** | 모델, 소요 시간, 토큰. 측정값을 확인할 수 없으면 `측정: 기록 없음`으로 표시. 단가를 확인하지 않은 모델은 "비용 미산정"으로 표시. Langfuse 전송 없음 | 모델, 소요 시간, 토큰, Copilot이 기록한 AI 크레딧. 측정값을 확인할 수 없으면 `측정: 기록 없음`. 달러 비용은 "비용 미산정". Langfuse 전송 없음 |
 
 ## 저장소 구조
@@ -241,7 +241,7 @@ python3 copilot/tests/test_observe.py         # Copilot 측정·요약 숫자 �
 bash copilot/tests/test-package.sh            # Copilot 패키지 구조 (copilot 명령이 있으면 격리 설치까지)
 ```
 
-테스트는 Ubuntu(리눅스) 기준으로 작성되어 있습니다. Windows의 Git Bash에서 돌릴 때는 `python3` 대신 `python`을 쓰고, 파이썬이 한글을 제대로 읽도록 앞에 `PYTHONUTF8=1`을 붙입니다(예: `PYTHONUTF8=1 python codex/tests/test_observe.py`). `bash`로 돌리는 테스트는 안에서 `python3`를 부르고 리눅스 모양 경로를 가정하는 부분이 있어 Windows에서는 일부가 실패할 수 있습니다 — 이런 테스트는 리눅스(또는 WSL)에서 돌리세요.
+테스트는 Ubuntu(리눅스) 기준으로 작성되어 있습니다. Windows의 Git Bash에서 돌릴 때는 `python3` 대신 `python`을 쓰고, 파이썬이 한글을 제대로 읽도록 앞에 `PYTHONUTF8=1`을 붙입니다(예: `PYTHONUTF8=1 python codex/tests/test_observe.py`). `bash`로 돌리는 테스트는 내부에서 `python3`를 호출하고 리눅스 형식의 경로를 사용하는 부분이 있어 Windows에서는 일부가 실패할 수 있습니다. 이런 테스트는 리눅스(또는 WSL)에서 돌리세요.
 
 ## 더 보기
 
