@@ -17,7 +17,7 @@ Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native
 | 코드 리뷰 | 버그, 보안 문제, 요구사항 충족 여부 |
 | 사용 후 개선 | 작은 수정은 `task.md`에 추가하고, 새 기능이나 방향 변경은 `intent.md`에 정리 |
 
-명령어 정의, 템플릿, 작업 결과는 모두 마크다운 파일로 관리합니다. 실행 코드는 작업 지표 기록 스크립트(`observe.py`, 파이썬 표준 라이브러리만 사용)와 Claude Code 판·Copilot CLI 판의 작업 차단 훅(`aml-guard.sh`)뿐입니다.
+명령어 정의, 템플릿, 작업 결과는 모두 마크다운 파일로 관리합니다. 실행 코드는 작업 지표 기록 스크립트(`observe.py`)와 테스트 잠금 계산 스크립트(`testlock.py`)(둘 다 파이썬 표준 라이브러리만 사용), 그리고 Claude Code 판·Copilot CLI 판의 작업 차단 훅(Claude Code 판은 `aml-guard.sh`, Copilot CLI 판은 `aml-guard.sh`·`aml-guard.ps1`·`aml-guard.py`)뿐입니다.
 
 ## 어느 도구에서 쓰나요?
 
