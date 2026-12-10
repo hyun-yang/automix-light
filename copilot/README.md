@@ -13,7 +13,7 @@ git clone https://github.com/hyun-yang/automix-light.git
 cd automix-light
 copilot plugin marketplace add "$PWD/copilot"
 copilot plugin install aml@automix-light
-copilot plugin list            # aml@automix-light (v0.7.0) (enabled) 인지 확인합니다
+copilot plugin list            # aml@automix-light (v0.8.0) (enabled) 인지 확인합니다
 ```
 
 **Windows 11**에서는 위 명령을 터미널(PowerShell)에서 실행하세요. `"$PWD/copilot"` 대신 `"$PWD\copilot"`를 사용합니다(PowerShell의 `$PWD`는 `C:\Users\...` 형태의 경로). 안전망 훅은 `python3`가 Microsoft Store 바로 가기일 경우 이를 건너뛰고 실제로 실행되는 `python`이나 `py -3`를 찾습니다. 준비물은 [루트 README의 "Windows 11에서 설치하기"](../README.md#windows-11에서-설치하기)를 참고하세요.
