@@ -149,7 +149,7 @@ cd automix-light
 | 시작 전 준비 점검 (단계 공통) | `$aml:doctor` | 대화에 표시하는 준비 점검 결과 | 계획·안내 파일과 실행 도구 등 작업 준비 확인. 파일은 수정하지 않음 |
 | 진행 상황 확인 (단계 공통) | `$aml:status` | 대화에 표시하는 진행 요약 | 진행 상황·완성 기준·시간·토큰·비용 등 확인 가능한 지표. 파일은 수정하지 않음 |
 
-프로젝트 안내 파일은 Claude Code의 `CLAUDE.md`, Codex·Copilot CLI의 `AGENTS.md`입니다. 기획할 때 안내 파일이 없으면 만들고, 기존 파일은 덮어쓰지 않습니다. 화면 시안은 필요한 경우에 만듭니다.
+프로젝트 안내 파일은 Claude Code의 `CLAUDE.md`, Codex·Copilot CLI의 `AGENTS.md`입니다. 기획할 때는 실행한 도구와 관계없이 세 안내 파일(`CLAUDE.md`·`AGENTS.md`·`.github/copilot-instructions.md`) 중 없는 것만 만들고, 기존 파일은 덮어쓰지 않습니다. 화면 시안은 필요한 경우에 만듭니다.
 
 Claude Code는 별도 검증 에이전트(`verifier`)에게 검증을 맡깁니다. Codex에서는 기본적으로 자체 확인을 하며, 별도 에이전트에게 실제로 맡겼을 때만 독립 확인으로 기록합니다. Copilot CLI도 `verifier`를 실제로 불렀을 때만 독립 확인으로 기록합니다. 자세한 내용은 아래 [도구별 차이](#도구별-차이)를 참고하세요.
 

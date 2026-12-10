@@ -44,7 +44,7 @@ bash claude-code/install.sh   # ~/.claude-marketplaces/automix-light에 복사�
 
 ### 1. `/aml:new "만들고 싶은 앱을 한 줄로 설명"`
 
-먼저 프로젝트의 기본 설정을 준비합니다. `CLAUDE.md`(Claude Code가 세션을 시작할 때마다 자동으로 읽는 프로젝트 안내)와 `REVIEW.md`(코드 검토 기준표)가 없으면 생성합니다. **이미 있는 파일은 수정하지 않습니다.** Git 저장소가 아니면 초기화하고 기본 브랜치를 `main`으로 설정합니다.
+먼저 프로젝트의 기본 설정을 준비합니다. `CLAUDE.md`(Claude Code가 세션을 시작할 때마다 자동으로 읽는 프로젝트 안내), 다른 도구용 안내인 `AGENTS.md`(Codex·Copilot)와 `.github/copilot-instructions.md`(Copilot), `REVIEW.md`(코드 검토 기준표) 중 없는 것을 생성합니다. **이미 있는 파일은 수정하지 않습니다.** Git 저장소가 아니면 초기화하고 기본 브랜치를 `main`으로 설정합니다.
 
 그다음 **`intent.md`**에 앱을 만드는 목적을 기록합니다. 질문과 답변으로 요구사항을 다듬기 전에 사용자의 표현을 그대로 남기므로, 나중에도 처음 의도를 확인할 수 있습니다.
 
@@ -158,7 +158,7 @@ AI가 코드를 먼저 쓰고 그 동작을 그대로 테스트의 기대값으�
 
 ```text
 /aml:new "칸반처럼 쓰는 할 일 앱, HTML 파일 하나로"
-  → Git 준비(기본 브랜치 main) + CLAUDE.md + REVIEW.md 생성
+  → Git 준비(기본 브랜치 main) + CLAUDE.md·AGENTS.md·copilot-instructions.md + REVIEW.md 생성
   → intent.md: "포스트잇으로 하던 걸 노트북에서 하고 싶다"
   → 결정할 항목 안내: 칸 개수, 마감일, 완료한 카드 처리, 드래그 이동 등
   → 선택지가 있는 질문 5개 → 목업 4개 → 3번 선택

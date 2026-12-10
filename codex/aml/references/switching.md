@@ -9,6 +9,8 @@ aml 의 계획·기록 파일(`intent.md`·`spec.md`·`task.md`·`progress.md`·
 
 그래서 옮겨 갈 도구의 안내 파일이 **없을 때만** 그 파일 하나를 만들면 됩니다.
 
+`$aml:new`(`/aml:new`)를 실행하면 세 안내 파일(`CLAUDE.md`·`AGENTS.md`·`.github/copilot-instructions.md`) 중 **없는 것만** 채워 줍니다. 이미 있는 파일은 그대로 둡니다. 할 일을 이어 가다가(`$aml:go` / `/aml:go`) 이 문서를 따를 때는 아래 절차대로 옮겨 갈 도구의 안내 파일 **하나만** 만듭니다.
+
 ## 절차
 
 1. **지금 상태를 확인합니다.** `spec.md`·`task.md`·`progress.md` 가 있는지, 원래 도구의 안내 파일(`CLAUDE.md` 또는 `AGENTS.md`)의 "확인하는 법"에 실행·테스트 명령이 적혀 있는지, 원래 도구의 규칙 카드가 몇 개인지 봅니다.
