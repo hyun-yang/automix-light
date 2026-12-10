@@ -120,6 +120,18 @@ grep -q '측정:' "$AMLDIR/templates/progress.template.md"                 || fa
 [ -f "$AMLDIR/templates/claude.template.md" ]                            || fail "C3 CLAUDE 템플릿"
 grep -q 'claude.template.md' "$AMLDIR/commands/new.md"                   || fail "C3 new.md 템플릿 연결"
 grep -q 'git init' "$AMLDIR/commands/new.md"                             || fail "C3 new.md git 준비"
+# 세 도구 지침: 매번 먼저 확인하고 빠진 것만 채운다 (2026-12-11)
+for t in agents copilot-instructions; do
+  [ -f "$AMLDIR/templates/$t.template.md" ]                              || fail "C3 템플릿 없음: $t"
+  grep -q "$t.template.md" "$AMLDIR/commands/new.md"                     || fail "C3 new.md → $t 템플릿"
+done
+grep -q '.github/copilot-instructions.md' "$AMLDIR/commands/new.md"      || fail "C3 new.md 세 경로"
+grep -q 'AGENTS.md' "$AMLDIR/templates/copilot-instructions.template.md" || fail "C3 copilot 안내 → AGENTS.md"
+n0=$(grep -n '^## 0\. 매번 먼저' "$AMLDIR/commands/new.md" | cut -d: -f1 || true)
+n1=$(grep -n '^## 1\. 이미 하던 일' "$AMLDIR/commands/new.md" | cut -d: -f1 || true)
+[ -n "$n0" ] && [ -n "$n1" ] && [ "$n0" -lt "$n1" ]                     || fail "C3 new.md 준비 확인이 1단계보다 먼저가 아님"
+grep -q '셋 다 있으면 지침 만들기는 여기서 끝' "$AMLDIR/commands/new.md"   || fail "C3 new.md 모두 있을 때 건너뛰기"
+grep -q '아직 커밋하지 않았습니다' "$AMLDIR/commands/new.md"             || fail "C3 new.md 이어가기 지침 커밋 안 함"
 grep -q 'CLAUDE.md' "$AMLDIR/commands/doctor.md"                         || fail "C3 doctor.md 점검"
 
 # C4. v0.6.0 아티팩트 사슬 — 템플릿 7개와 명령 7개가 모두 있고 서로를 가리킨다

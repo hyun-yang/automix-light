@@ -48,7 +48,7 @@ PY
     fi
   done
   [ "$(find "$pkg/skills" -name SKILL.md | wc -l)" -eq 8 ] || fail "A 스킬이 8개가 아닙니다"
-  for f in templates/agents.template.md templates/skill.template.md references/switching.md \
+  for f in templates/agents.template.md templates/claude.template.md templates/copilot-instructions.template.md templates/skill.template.md references/switching.md \
            references/verification.md references/telemetry.md references/test-first.md \
            scripts/observe.py scripts/testlock.py; do
     [ -f "$pkg/$f" ] || fail "C 리소스 없음: $f"
@@ -62,6 +62,19 @@ PY
   grep -q 'testlock open --file' "$pkg/skills/go/SKILL.md" || fail "C go 에 승인 절차 없음"
   grep -qF '$aml:test` 로 테스트를 먼저' "$pkg/skills/new/SKILL.md" || fail "C new 에 $aml:test 안내 없음"
   grep -q 'mock 이 호출됐는지만' "$pkg/skills/review/SKILL.md" || fail "C review 에 테스트 감시 없음"
+  # 세 도구 지침: new 는 매번 먼저 확인하고 빠진 것만, go 는 자기 도구 파일만 (2026-12-11)
+  for t in claude agents copilot-instructions; do
+    grep -q "$t.template.md" "$pkg/skills/new/SKILL.md" || fail "C new → $t 템플릿 연결 없음"
+  done
+  grep -q '.github/copilot-instructions.md' "$pkg/skills/new/SKILL.md" || fail "C new 에 세 경로 없음"
+  grep -q 'AGENTS.md' "$pkg/templates/copilot-instructions.template.md" || fail "C copilot 안내 → AGENTS.md 없음"
+  n0=$(grep -n '^## 0\. 매번 먼저' "$pkg/skills/new/SKILL.md" | cut -d: -f1 || true)
+  n1=$(grep -n '^## 1\. 이미 하던 일' "$pkg/skills/new/SKILL.md" | cut -d: -f1 || true)
+  { [ -n "$n0" ] && [ -n "$n1" ] && [ "$n0" -lt "$n1" ]; } || fail "C new 의 준비 확인이 1단계보다 먼저가 아님"
+  grep -q '셋 다 있으면 지침 만들기는 여기서 끝' "$pkg/skills/new/SKILL.md" || fail "C new 에 모두 있을 때 건너뛰기 없음"
+  grep -q '아직 커밋하지 않았습니다' "$pkg/skills/new/SKILL.md" || fail "C new 에 이어가기 지침 커밋 안 함 없음"
+  grep -q '안내 파일 \*\*하나만\*\*' "$pkg/references/switching.md" || fail "C switching 에 go 는 하나만 없음"
+  if grep -q 'copilot-instructions' "$pkg/skills/go/SKILL.md"; then fail "C go 가 세 지침을 만들게 바뀌었습니다"; fi
   grep -qF '승인을 묻기 **전에** 대화에 전부' "$pkg/skills/test/SKILL.md" || fail "C test 에 표 전체 보여 주기 없음"
   grep -qF '승인된 예시 표 **전체**' "$pkg/skills/test/SKILL.md" || fail "C test 에 표 전체 기록 없음"
 }
