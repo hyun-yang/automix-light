@@ -2,7 +2,7 @@
 
 > 처음 앱을 만드는 사람을 위한 Claude Code · Codex · Copilot CLI 플러그인입니다. automix의 핵심 기능을 간추린 한국어 버전으로, 기획부터 구현, 검증, 사용 후 개선까지 안내합니다.
 
-설치를 마쳤다면 **[초보자용 그림 안내서](manual/automix-light-manual.html)**로 시작하세요. `new`로 계획하고 `go`로 만드는 흐름과 KK·UK·KU·UU를 같은 예시로 설명합니다. `manual/automix-light-manual.html` 파일을 브라우저에서 열면 됩니다. GitHub에서는 파일을 내려받은 뒤 열어 주세요. 본문과 그림, 용어 설명은 인터넷 연결 없이도 작동합니다.
+설치를 마쳤다면 [초보자용 그림 안내서](manual/automix-light-manual.html)로 시작하세요. `new`로 계획하고 `go`로 만드는 흐름과 KK·UK·KU·UU를 같은 예시로 설명합니다. `manual/automix-light-manual.html` 파일을 브라우저에서 열면 됩니다. GitHub에서는 파일을 내려받은 뒤 열어 주세요. 본문과 그림, 용어 설명은 인터넷 연결 없이도 작동합니다.
 
 Anthropic의 [AI-Native SDLC 플레이북](https://claude.com/blog/the-ai-native-sdlc-playbook)을 바탕으로, **혼자 앱을 만드는 사람도 따라갈 수 있도록 개발 절차를 간소화했습니다.** 각 단계의 결과를 문서로 남겨 다음 단계의 작업 기준으로 삼습니다.
 
