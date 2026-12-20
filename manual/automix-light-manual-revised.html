@@ -366,6 +366,19 @@
       .zone-detail,details,.command-card { break-inside:avoid; } .hero { gap:25px; } h1 { font-size:36pt; } h2 { font-size:25pt; }
       .zone-body { gap:20px; } .zone-overview { grid-template-columns:repeat(4,1fr); } .next-section { padding:25px; }
     }
+    .tool-guide { margin-bottom:28px; }
+    .tool-guide p { font-size:15px; margin-bottom:16px; }
+    .tool-grid { background:white; }
+    .tool-grid th,.tool-grid td { font-size:14px; vertical-align:middle; padding:14px; }
+    .tool-grid code { white-space:nowrap; font-weight:650; color:var(--green); }
+    .tool-grid tr>:nth-child(2) { text-align:center; }
+    .tool-grid tr>:nth-child(3) { background:#e6efde; }
+    @media(max-width:640px) {
+      .tool-grid th,.tool-grid td { font-size:12px; padding:10px 4px; }
+      .tool-grid code { font-size:12px; }
+      .tool-grid tr>:first-child { width:24%; }
+      .tool-grid tr>:nth-child(2) { width:14%; }
+    }
   </style>
 </head>
 <body>
@@ -398,7 +411,16 @@
   <aside class="reading-map" aria-label="안내서 목차"><span class="map-label">읽는 순서</span><a href="#start"><b>01</b> 두 명령 익히기</a><span aria-hidden="true">→</span><a href="#four-zones"><b>02</b> 생각 정리하기</a><span aria-hidden="true">→</span><a href="#build"><b>03</b> 만든 앱 써 보기</a></aside>
 
   <section id="start" aria-labelledby="start-title">
-    <div class="section-heading"><span class="chapter">01 / 시작은 간단하게</span><h2 id="start-title">계획부터 앱 제작까지</h2><p>Codex의 대화 입력란에 먼저 $aml:new를 입력합니다. 계획을 확인한 뒤 $aml:go를 입력합니다.</p></div>
+    <div class="section-heading"><span class="chapter">01 / 시작은 간단하게</span><h2 id="start-title">계획부터 앱 제작까지</h2><p>사용하는 도구의 행에서 <strong>계획 세우기</strong> 명령을 찾아 대화 입력란에 그대로 입력합니다.<br>AI와 함께 계획을 세운 뒤, 내용이 맞으면 같은 행의 <strong>앱 만들기</strong> 명령을 입력합니다.</p></div>
+    <div class="tool-guide">
+      <p>Claude Code와 Copilot CLI에서는 <code>/</code>(빗금)로, Codex에서는 <code>$</code>(달러 기호)로 시작합니다. 첫 기호부터 명령 끝까지 모두 입력합니다.</p>
+      <table class="tool-grid"><thead><tr><th scope="col">도구</th><th scope="col">첫 기호</th><th scope="col">계획 세우기</th><th scope="col">앱 만들기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude Code</th><td><code>/</code></td><td><code>/aml:new</code></td><td><code>/aml:go</code></td></tr>
+        <tr><th scope="row">Codex</th><td><code>$</code></td><td><code>$aml:new</code></td><td><code>$aml:go</code></td></tr>
+        <tr><th scope="row">Copilot CLI</th><td><code>/</code></td><td><code>/aml:new</code></td><td><code>/aml:go</code></td></tr>
+      </tbody></table>
+    </div>
     <div class="command-pair">
       <article class="command-card command-new"><div class="card-top"><span class="pill">먼저</span><span aria-hidden="true">01</span></div><h3><span>new</span> 계획 세우기</h3><p><span class="term" data-term="ai">AI</span>가 한 번에 하나씩 질문하고<br>답변을 바탕으로 <strong>앱 제작 계획</strong>을 세웁니다.</p><div class="command-code"><span><span class="term" data-term="codex">Codex</span>에 입력</span><code>$aml:new</code></div><p class="card-foot">이 단계에서는 계획만 세웁니다.</p></article>
       <span class="pair-arrow" aria-hidden="true">→</span>
