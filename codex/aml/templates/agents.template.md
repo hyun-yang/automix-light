@@ -33,7 +33,7 @@
 - `REVIEW.md` — 리뷰할 때 무엇을 보는지
 - `.agents/skills/` — 이 프로젝트의 규칙 카드
 
-작업은 `$aml:go`, 점검은 `$aml:review`, 진행 상황은 `$aml:status`, 다음 바퀴는 `$aml:next`.
+작업은 `$aml:go`, 점검은 `$aml:review`, 진행 상황은 `$aml:status`, 다음 단계는 `$aml:next`.
 
 ## 지켜 주세요
 

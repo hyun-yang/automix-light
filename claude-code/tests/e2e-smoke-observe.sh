@@ -158,7 +158,7 @@ grep -q '걱정되는 것' "$AMLDIR/templates/spec.template.md"               ||
 grep -q '바뀌는 파일' "$AMLDIR/templates/task.template.md"               || fail "C4 task 템플릿 계획 항목"
 grep -q '확인하는 법' "$AMLDIR/templates/claude.template.md"             || fail "C4 claude 템플릿 확인하는 법"
 
-# C5. 구현 루프 — 고치는 중 표시 · 독립 확인 · 리뷰 · 다음 바퀴로 이어진다
+# C5. 구현 루프 — 고치는 중 표시 · 독립 확인 · 리뷰 · 다음 단계로 이어진다
 grep -q '.aml/FIXING' "$AMLDIR/commands/go.md"                           || fail "C5 go.md FIXING"
 grep -q '잠긴 테스트가 있을 때' "$AMLDIR/commands/go.md"                  || fail "C5 go.md 잠긴 테스트 절"
 grep -q 'testlock check --task' "$AMLDIR/commands/go.md"                 || fail "C5 go.md 할 일별 check"
